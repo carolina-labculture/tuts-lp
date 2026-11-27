@@ -1,0 +1,11 @@
+# Segredos da Pages Function para desenvolvimento local (copie para .dev.vars, que é ignorado pelo Git).
+# Em produção, cadastre como "Secrets" no painel da Cloudflare. Valores abaixo são fictícios/de teste.
+LEAD_MODE=mock
+# Chave secreta de TESTE pública do Turnstile (sempre aprova). Nunca use em produção.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Só tem efeito com LEAD_MODE=mock: pula o Siteverify em testes locais sem rede.
+TURNSTILE_BYPASS=false
+TURNSTILE_HOSTNAME=
+ALLOWED_ORIGIN=http://localhost:8788
+TUTS_API_URL=
+TUTS_API_TOKEN=

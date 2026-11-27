@@ -1,0 +1,75 @@
+import forma from '../assets/icons/hero-forma-organica.svg';
+import { Phone } from '../components/Phone';
+import { Adesivo, ButtonPill } from '../components/ui';
+
+function Badge({ children, className }: { children: string; className: string }) {
+  return (
+    <span
+      className={`absolute whitespace-nowrap rounded-pill border-[2.405px] border-brand-black bg-surface-white px-3 py-[10px] text-[16.835px] font-semibold leading-[1.2] text-text-primary drop-shadow-[4.81px_4.81px_0_#000] ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function Hero() {
+  return (
+    <section id="topo" aria-labelledby="hero-title" className="on-dark relative overflow-hidden bg-brand-black pt-[76px] md:pt-[88px] lg:pt-0">
+      <div className="mx-auto flex max-w-page flex-col px-5 pt-5 md:px-12 md:pt-16 lg:min-h-[1008px] lg:flex-row lg:items-center lg:gap-10 lg:px-12 lg:py-[120px] xl:px-24">
+        {/* Conteúdo */}
+        <div className="relative z-10 flex flex-col gap-6 lg:min-w-0 lg:flex-1 lg:gap-10">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5">
+              <Adesivo tone="dark">Tuts App Brasil</Adesivo>
+              <h1 id="hero-title" className="text-[clamp(26px,8.2vw,32px)] md:max-w-[600px] lg:max-w-none font-extrabold leading-[1.08] tracking-[-1px] text-text-inverse md:text-[44px] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
+                Do ambiente ao cardápio, cada detalhe do seu espaço ganha{' '}
+                <span className="mt-[6px] inline-block whitespace-nowrap rounded-[10px] bg-surface-base pb-1 pl-2 pr-[10px] text-text-primary md:mt-5 lg:rounded-[14px] lg:pb-2 lg:pl-[14px] lg:pr-[18px] lg:pt-[2px]">
+                  destaque no Tuts.
+                </span>
+              </h1>
+            </div>
+            <p className="text-[17px] leading-[1.55] text-text-inverse-muted md:max-w-[560px]">
+              Música ao vivo, happy hour... No Tuts, as pessoas escolhem o rolê pelo que querem viver. Coloque o seu
+              estabelecimento no caminho delas, no momento exato da busca.
+            </p>
+          </div>
+          <div>
+            <ButtonPill label="Cadastrar meu espaço" ctaId="hero_cadastrar" section="hero" className="w-full md:w-auto" />
+          </div>
+        </div>
+
+        {/* Colagem — desktop/tablet */}
+        <div className="relative mx-auto mt-16 hidden h-[620px] w-[540px] shrink-0 md:block lg:mt-0 lg:h-[527px] lg:w-[459px] xl:h-[620px] xl:w-[540px]">
+          <div className="absolute left-0 top-0 h-[620px] w-[540px] origin-top-left lg:scale-[0.85] xl:scale-100">
+          <img
+            src={forma}
+            alt=""
+            className="pointer-events-none absolute left-[-224.33px] top-[-153.97px] size-[920.7px] max-w-none"
+          />
+          <div className="absolute left-[75.7px] top-[-34.37px] w-[337.013px] float-slow">
+            <Phone sizes="337px" />
+          </div>
+          <div className="absolute left-[362.48px] top-[-79.78px] flex size-[192.6px] items-center justify-center" aria-hidden="true">
+            <div className="flex size-[167.478px] rotate-[9.41deg] items-center justify-center rounded-full border-[3.865px] border-brand-black bg-brand-yellow spin-slow">
+              <p className="w-[115px] -translate-y-[3px] translate-x-[6px] rotate-[3.69deg] text-center text-[17.142px] font-bold leading-none text-text-primary">
+                Parceria de verdade: acessível e sem comissão
+              </p>
+            </div>
+          </div>
+          <Badge className="left-[363px] top-[188px] float-slow-2">Eventos e promoções</Badge>
+          <Badge className="left-[360.88px] top-[408.41px] float-slow-3">+50 filtros de busca</Badge>
+          <Badge className="left-[-19.16px] top-[514.72px] float-slow">Pedidos no seu Link</Badge>
+          <p className="sr-only">Parceria de verdade: acessível e sem comissão. Eventos e promoções, mais de 50 filtros de busca e pedidos no seu link.</p>
+          </div>
+        </div>
+
+        {/* Colagem — mobile: celular cortado */}
+        <div className="relative mt-6 h-[364px] overflow-hidden md:hidden">
+          <div className="absolute left-1/2 top-[2px] w-[309px] -translate-x-1/2">
+            <Phone sizes="309px" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

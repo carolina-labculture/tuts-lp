@@ -1,0 +1,162 @@
+import { useEffect, useRef, useState } from 'react';
+import iconFiltros from '../assets/icons/icon-filtros.svg';
+import iconCalendario from '../assets/icons/icon-calendario.svg';
+import iconPorcento from '../assets/icons/icon-porcento.svg';
+import { SectionHeading } from '../components/SectionHeading';
+import { ButtonPill, cx } from '../components/ui';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
+const CHIPS: Array<{ emoji: string; label: string; alvo: boolean }> = [
+  { emoji: '🎠', label: 'Com crianças', alvo: false },
+  { emoji: '🎤', label: 'Música ao vivo', alvo: true },
+  { emoji: '🍔', label: 'Lanches', alvo: true },
+  { emoji: '💕', label: 'Date night', alvo: false },
+  { emoji: '🐕', label: 'Pet friendly', alvo: true },
+  { emoji: '☀️', label: 'Área externa', alvo: false },
+  { emoji: '📸', label: 'Instagramável', alvo: true },
+];
+const ALVOS = CHIPS.map((c, i) => (c.alvo ? i : -1)).filter((i) => i >= 0);
+const FINAL = new Set(ALVOS);
+
+/** Chips do "Qual é o seu rolê?": os rosa começam desmarcados e são marcados um a um. */
+function RoleCard() {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  // No HTML pré-renderizado (sem JS) o card já mostra o estado final.
+  const [selected, setSelected] = useState<Set<number>>(FINAL);
+  const [pulse, setPulse] = useState<number | null>(null);
+  const [userTouched, setUserTouched] = useState(false);
+
+  useEffect(() => {
+    if (reduced || userTouched) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    setSelected(new Set());
+    const timers: number[] = [];
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        io.disconnect();
+        ALVOS.forEach((idx, k) => {
+          timers.push(
+            window.setTimeout(() => {
+              setSelected((prev) => new Set(prev).add(idx));
+              setPulse(idx);
+            }, 600 + k * 350),
+          );
+        });
+        timers.push(window.setTimeout(() => setPulse(null), 600 + ALVOS.length * 350 + 300));
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduced]);
+
+  const toggle = (i: number) => {
+    setUserTouched(true);
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
+  };
+
+  return (
+    <div ref={ref} className="reveal card-solid flex flex-col gap-3 overflow-clip p-4 md:p-6 lg:w-[634px] lg:shrink-0 lg:p-7">
+      <h3 className="text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">Qual é o seu rolê?</h3>
+      <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">
+        Uma das funcionalidades que as pessoas mais amam no app é poder personalizar suas experiências.
+      </p>
+      <ul className="flex flex-wrap items-center gap-2 lg:gap-3" aria-label="Exemplos de filtros de mood">
+        {CHIPS.map((c, i) => {
+          const on = selected.has(i);
+          return (
+            <li key={c.label}>
+              <button
+                type="button"
+                aria-pressed={on}
+                onClick={() => toggle(i)}
+                className={cx(
+                  'flex h-10 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 px-3 text-[14px] font-semibold leading-[1.2] transition-[background-color,border-color,color,box-shadow,transform] duration-200 lg:h-12 lg:gap-2 lg:px-[18px] lg:text-[20px]',
+                  on
+                    ? 'border-brand-pink bg-tag-bg text-pink-text shadow-solid-pink-3'
+                    : 'border-brand-black bg-surface-white text-text-primary shadow-solid-3',
+                  pulse === i && 'motion-safe:animate-[chip-press_0.3s_ease-out]',
+                )}
+              >
+                <span aria-hidden="true" className="text-[14px] lg:text-[22px]">
+                  {c.emoji}
+                </span>
+                {c.label}
+              </button>
+            </li>
+          );
+        })}
+        <li className="text-[14px] font-semibold leading-[1.2] text-brand-pink lg:text-[20px]">+ 44 filtros</li>
+      </ul>
+    </div>
+  );
+}
+
+const RESPOSTAS = [
+  {
+    icon: iconFiltros,
+    title: 'Seu diferencial vira filtro',
+    text: 'Mais de 50 características pra pessoa encontrar exatamente o que você oferece.',
+  },
+  {
+    icon: iconCalendario,
+    title: 'Seu espaço, sem brigar com o algoritmo',
+    // Texto do mobile ("a te encontrar"), aprovado para todas as larguras.
+    text: 'Perfil completo, eventos e promoções. Os filtros ajudam o cliente certo a te encontrar, no momento em que ele mais deseja o que você oferece.',
+  },
+  {
+    icon: iconPorcento,
+    title: 'Comissão no delivery? Zero.',
+    text: 'Quem quiser falar com você, fala direto. O Tuts não cobra comissão: ele quer promover a sua conexão com o cliente.',
+  },
+];
+
+export function OQueE() {
+  return (
+    <section id="o-que-e" aria-labelledby="oque-title" className="section-y bg-surface-muted">
+      <div className="container-page flex flex-col gap-10 lg:gap-16">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
+          <div className="flex flex-col gap-6 lg:min-w-0 lg:flex-1">
+            <SectionHeading id="oque-title" adesivo="prazer, tuts" title="O app que mostra o seu lugar" highlight="do jeitinho que ele é." />
+            <p className="reveal text-[17px] leading-[1.5] text-text-secondary lg:text-[20px]">
+              Quem busca música ao vivo acha quem tem música ao vivo. Quem quer levar as crianças acha quem tem espaço kids. Simples
+              assim.
+            </p>
+          </div>
+          <RoleCard />
+        </div>
+        <ul className="grid gap-6 lg:grid-cols-3 lg:gap-7">
+          {RESPOSTAS.map((r, i) => (
+            <li
+              key={r.title}
+              className="reveal card-solid flex flex-col gap-3 p-4 md:p-6 lg:p-7"
+              style={{ ['--reveal-delay' as string]: `${i * 120}ms` }}
+            >
+              <span className="flex size-14 items-center justify-center rounded-full border-2 border-brand-black bg-brand-yellow">
+                <img src={r.icon} alt="" width={22} height={22} className="size-[22px]" />
+              </span>
+              <h3 className="text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">{r.title}</h3>
+              <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="flex justify-center">
+          <ButtonPill label="Cadastrar meu espaço" ctaId="oque_cadastrar" section="o_que_e" className="w-full md:w-auto" />
+        </div>
+      </div>
+    </section>
+  );
+}

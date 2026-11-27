@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="920.706" height="920.706" viewBox="0 0 920.706 920.706" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Forma org&#195;&#162;nica" opacity="0.5" filter="url(#filter0_f_0_58)">
+<circle cx="460.353" cy="460.353" r="279.696" fill="url(#paint0_linear_0_58)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_58" x="0" y="0" width="920.706" height="920.706" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="90.3288" result="effect1_foregroundBlur_0_58"/>
+</filter>
+<linearGradient id="paint0_linear_0_58" x1="180.658" y1="460.353" x2="740.049" y2="460.353" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5EF3D"/>
+<stop offset="1" stop-color="#E63AA6"/>
+</linearGradient>
+</defs>
+</svg>
