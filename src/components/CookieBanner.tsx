@@ -35,41 +35,40 @@ export function CookieBanner() {
   };
 
   const btn =
-    'inline-flex h-9 items-center justify-center rounded-pill px-4 text-[13px] font-bold transition-transform duration-200 hover:-translate-y-0.5';
+    'inline-flex h-8 items-center justify-center rounded-pill px-3 text-[12px] font-bold transition-transform duration-200 hover:-translate-y-0.5';
 
   return (
     <div
       ref={ref}
       role="region"
       aria-labelledby={titleId}
-      className="fixed inset-x-3 bottom-3 z-[60] max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[20px] border-2 border-brand-black bg-surface-white p-4 text-text-primary shadow-solid-6 md:inset-x-auto md:bottom-6 md:left-6 md:w-[360px]"
+      className="fixed bottom-[80px] right-3 z-[60] max-h-[calc(100dvh-100px)] w-[min(290px,calc(100%-24px))] overflow-y-auto rounded-[16px] border-2 border-brand-black bg-surface-white p-3 text-text-primary shadow-solid-3 md:bottom-[136px] md:right-12"
     >
-      <h2 id={titleId} className="text-[15px] font-bold leading-[1.3]">
-        Cookies, só com a sua permissão
+      <h2 id={titleId} className="text-[13px] font-bold leading-[1.3]">
+        Cookies
       </h2>
-      <p className="mt-1.5 text-[13px] leading-[1.45] text-text-secondary">
-        Usamos cookies necessários para a página funcionar e, com a sua permissão, cookies de medição e publicidade.
-        Saiba mais na{' '}
+      <p className="mt-1 text-[12px] leading-[1.4] text-text-secondary">
+        Usamos cookies para medir visitas e campanhas, só com a sua permissão. Veja a{' '}
         <MaybeLink link={LEGAL_LINKS.privacidade} className="font-semibold text-text-primary underline" />.
       </p>
       {custom && (
-        <fieldset className="mt-3 flex flex-col gap-2.5 rounded-2xl border border-border-default p-3">
+        <fieldset className="mt-2.5 flex flex-col gap-2 rounded-xl border border-border-default p-2.5">
           <legend className="sr-only">Categorias de cookies</legend>
-          <label className="flex items-start gap-2.5 text-[13px]">
+          <label className="flex items-start gap-2 text-[12px]">
             <input type="checkbox" checked disabled className="mt-0.5 size-4 shrink-0 accent-brand-black" />
             <span>
               <strong className="block">Necessários</strong>
               <span className="text-text-secondary">Sempre ativos. Guardam esta escolha e protegem o formulário.</span>
             </span>
           </label>
-          <label className="flex items-start gap-2.5 text-[13px]">
+          <label className="flex items-start gap-2 text-[12px]">
             <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-brand-black" />
             <span>
               <strong className="block">Medição</strong>
               <span className="text-text-secondary">Estatísticas de visita e de uso da página.</span>
             </span>
           </label>
-          <label className="flex items-start gap-2.5 text-[13px]">
+          <label className="flex items-start gap-2 text-[12px]">
             <input type="checkbox" checked={ads} onChange={(e) => setAds(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-brand-black" />
             <span>
               <strong className="block">Publicidade</strong>
@@ -78,21 +77,21 @@ export function CookieBanner() {
           </label>
         </fieldset>
       )}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      <div className="mt-2.5 flex flex-wrap items-center gap-1">
         {custom ? (
           <button type="button" className={`${btn} bg-pill-gradient text-text-primary`} onClick={() => save(analytics, ads)}>
-            Salvar preferências
+            Salvar
           </button>
         ) : (
           <button type="button" className={`${btn} bg-pill-gradient text-text-primary`} onClick={() => save(true, true)}>
-            Aceitar todos
+            Aceitar
           </button>
         )}
         <button type="button" className={`${btn} border-[1.5px] border-brand-black text-text-primary`} onClick={() => save(false, false)}>
           Rejeitar
         </button>
         {!custom && (
-          <button type="button" className={`${btn} !px-1.5 text-text-primary underline underline-offset-4`} onClick={() => setCustom(true)}>
+          <button type="button" className={`${btn} !px-1 text-text-primary underline underline-offset-4`} onClick={() => setCustom(true)}>
             Personalizar
           </button>
         )}
