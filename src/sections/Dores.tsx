@@ -48,7 +48,7 @@ function Card({
 
 function Seta({ src, w, h, box, rot, flip, className }: { src: string; w: number; h: number; box: string; rot: number; flip?: boolean; className: string }) {
   return (
-    <div aria-hidden="true" className={cx('pointer-events-none absolute hidden items-center justify-center lg:flex', box, className)}>
+    <div aria-hidden="true" className={cx('pointer-events-none absolute flex origin-bottom scale-[0.7] items-center justify-center md:scale-75 lg:scale-100', box, className)}>
       <div className="flex-none" style={{ transform: `rotate(${rot}deg)${flip ? " scaleY(-1)" : ""}` }}>
         <img src={src} alt="" width={w} height={h} className="draw-x block" style={{ width: w, height: h }} />
       </div>
@@ -89,7 +89,7 @@ export function Dores() {
                     </span>
                   ))}
                 </div>
-                <Seta src={seta1} w={120} h={60} rot={136.86} flip box="left-[calc(50%+27px)] top-[-62.72px] h-[125.837px] w-[128.588px] -translate-x-1/2" className="" />
+                <Seta src={seta1} w={120} h={60} rot={136.86} flip box="left-[calc(50%+27px)] top-[-62.72px] h-[125.837px] w-[128.588px] -translate-x-1/2 md:max-lg:top-[-44px]" className="" />
               </div>
             }
           />
@@ -116,7 +116,7 @@ export function Dores() {
                   </span>
                   <span className="text-[14px] font-semibold leading-[1.2] text-brand-pink">Seu post lá no final</span>
                 </div>
-                <Seta src={seta2} w={227.469} h={113.735} rot={59.83} box="left-[calc(50%+16.66px)] top-[-36.33px] h-[253.815px] w-[212.647px] -translate-x-1/2" className="" />
+                <Seta src={seta2} w={227.469} h={113.735} rot={59.83} box="left-[calc(50%+16.66px)] top-[-36.33px] h-[253.815px] w-[212.647px] -translate-x-1/2 max-lg:left-[calc(50%-10px)] max-lg:top-[-80px] md:max-lg:left-[calc(50%-40px)] md:max-lg:top-[-62px]" className="" />
               </div>
             }
           />
@@ -136,7 +136,7 @@ export function Dores() {
                   <span className="text-text-secondary">o que fica com você</span>
                   <span className="text-brand-pink">comissão do app</span>
                 </span>
-                <Seta src={seta3} w={152.534} h={76.267} rot={53.61} box="left-[calc(50%+116.59px)] top-[-41.84px] h-[168.038px] w-[151.889px] -translate-x-1/2" className="" />
+                <Seta src={seta3} w={152.534} h={76.267} rot={53.61} box="left-[calc(50%+116.59px)] top-[-41.84px] h-[168.038px] w-[151.889px] -translate-x-1/2 max-lg:left-[calc(100%-62px)] max-lg:top-[-58px] md:max-lg:top-[-44px]" className="" />
               </div>
             }
           />

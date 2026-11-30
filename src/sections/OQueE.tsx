@@ -40,9 +40,10 @@ function RoleCard() {
       raf = 0;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      // 0 quando o topo do card está a 85% da altura da tela; 1 quando está a 30%.
-      const start = vh * 0.85;
-      const end = vh * 0.3;
+      // Espalhado por um trecho longo de rolagem: começa com o topo do card a 90% da tela
+      // e termina com ele a 5%, para dar tempo de ver cada chip sendo marcado.
+      const start = vh * 0.9;
+      const end = vh * 0.05;
       const p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
       const count = Math.min(ALVOS.length, Math.floor(p * (ALVOS.length + 0.999)));
       if (count === last) return;
@@ -67,7 +68,7 @@ function RoleCard() {
   // Tira o "pulso" do chip depois da animação curta.
   useEffect(() => {
     if (pulse === null) return;
-    const t = window.setTimeout(() => setPulse(null), 320);
+    const t = window.setTimeout(() => setPulse(null), 600);
     return () => window.clearTimeout(t);
   }, [pulse]);
 
@@ -97,11 +98,11 @@ function RoleCard() {
                 aria-pressed={on}
                 onClick={() => toggle(i)}
                 className={cx(
-                  'flex h-10 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 px-3 text-[14px] font-semibold leading-[1.2] transition-[background-color,border-color,color,box-shadow,transform] duration-200 lg:h-12 lg:gap-2 lg:px-[18px] lg:text-[20px]',
+                  'flex h-10 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 px-3 text-[14px] font-semibold leading-[1.2] transition-[background-color,border-color,color,box-shadow,transform] duration-500 ease-out lg:h-12 lg:gap-2 lg:px-[18px] lg:text-[20px]',
                   on
                     ? 'border-brand-pink bg-tag-bg text-pink-text shadow-solid-pink-3'
                     : 'border-brand-black bg-surface-white text-text-primary shadow-solid-3',
-                  pulse === i && 'motion-safe:animate-[chip-press_0.3s_ease-out]',
+                  pulse === i && 'motion-safe:animate-[chip-press_0.55s_ease-out]',
                 )}
               >
                 <span aria-hidden="true" className="text-[14px] lg:text-[22px]">

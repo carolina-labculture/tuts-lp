@@ -73,7 +73,7 @@
   /* Setas e linhas "desenhando" via clip-path. */
   .js .draw-x {
     clip-path: inset(0 100% 0 0);
-    transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.25s;
+    transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
   }
   .js .draw-y {
     clip-path: inset(0 0 100% 0);
