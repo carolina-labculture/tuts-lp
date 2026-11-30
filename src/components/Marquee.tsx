@@ -27,7 +27,7 @@ export function Marquee({ partners }: { partners: Partner[] }) {
   const [paused, setPaused] = useState(false);
   const rows = partnerRows(partners, 3);
   return (
-    <div className="marquee flex flex-col gap-3" data-paused={paused}>
+    <div className="marquee flex flex-col gap-1" data-paused={paused}>
       <div className="marquee-mask flex flex-col gap-[10px] overflow-hidden py-1">
         {rows.map((row, r) => (
           <div key={r} className="marquee-row overflow-hidden">
@@ -50,16 +50,25 @@ export function Marquee({ partners }: { partners: Partner[] }) {
           </div>
         ))}
       </div>
+      {/* Pausa discreta (exigida para movimento automático longo); o hover já pausa tudo. */}
       <button
         type="button"
         onClick={() => setPaused((v) => !v)}
         aria-pressed={paused}
-        className="marquee-toggle inline-flex items-center gap-2 self-start rounded-pill border-[1.5px] border-border-default px-3 py-1.5 text-[13px] font-semibold text-text-secondary transition-colors hover:border-brand-black hover:text-text-primary"
+        aria-label={paused ? 'Retomar animação dos estabelecimentos' : 'Pausar animação dos estabelecimentos'}
+        title={paused ? 'Retomar animação' : 'Pausar animação'}
+        className="marquee-toggle inline-flex size-7 items-center justify-center self-end rounded-full text-text-secondary opacity-50 transition-opacity hover:opacity-100 focus-visible:opacity-100"
       >
-        <span aria-hidden="true" className="text-[11px]">
-          {paused ? '▶' : '❚❚'}
-        </span>
-        {paused ? 'Retomar animação' : 'Pausar animação'}
+        {paused ? (
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor">
+            <path d="M4 2.5v11l9-5.5z" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor">
+            <rect x="3" y="2.5" width="3.2" height="11" rx="1" />
+            <rect x="9.8" y="2.5" width="3.2" height="11" rx="1" />
+          </svg>
+        )}
       </button>
     </div>
   );

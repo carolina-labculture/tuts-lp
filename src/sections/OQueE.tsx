@@ -84,7 +84,7 @@ function RoleCard() {
 
   return (
     <div ref={ref} className="reveal card-solid flex flex-col gap-3 overflow-clip p-4 md:p-6 lg:w-[634px] lg:shrink-0 lg:p-7">
-      <h3 className="text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">Qual é o seu rolê?</h3>
+      <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">Qual é o seu rolê?</h3>
       <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">
         Uma das funcionalidades que as pessoas mais amam no app é poder personalizar suas experiências.
       </p>
@@ -162,7 +162,7 @@ export function OQueE() {
               <span className="flex size-14 items-center justify-center rounded-full border-2 border-brand-black bg-brand-yellow">
                 <img src={r.icon} alt="" width={22} height={22} className="size-[22px]" />
               </span>
-              <h3 className="text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">{r.title}</h3>
+              <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">{r.title}</h3>
               <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">{r.text}</p>
             </li>
           ))}

@@ -30,30 +30,35 @@ function Visual({
   forma,
   box,
   rot,
+  delay = 0,
   children,
 }: {
   forma: { src: string; size: number; left: number; top: number };
   box: { left: number; top: number; w: number; h: number };
   rot: number;
+  /** Defasagem (s) da flutuação, para os três cards não subirem juntos. */
+  delay?: number;
   children: ReactNode;
 }) {
   return (
-    <div className="reveal relative w-full md:mx-auto md:h-[440px] md:w-[560px] md:shrink-0 lg:mx-0" aria-hidden="false">
+    <div className="reveal benefit-visual relative w-full md:mx-auto md:h-[440px] md:w-[560px] md:shrink-0 lg:mx-0" aria-hidden="false">
       <img
         src={forma.src}
         alt=""
         width={forma.size}
         height={forma.size}
         loading="lazy"
-        className="pointer-events-none absolute hidden max-w-none md:block"
+        className="benefit-forma pointer-events-none absolute hidden max-w-none md:block"
         style={{ left: forma.left, top: forma.top, width: forma.size, height: forma.size }}
       />
       <div
         className="benefit-box md:absolute md:flex md:items-center md:justify-center"
         style={{ ['--l' as string]: `${box.left}px`, ['--t' as string]: `${box.top}px`, ['--w' as string]: `${box.w}px`, ['--h' as string]: `${box.h}px` }}
       >
-        <div className="benefit-card w-full md:w-[500px]" style={{ ['--rot' as string]: `${rot}deg` }}>
-          {children}
+        <div className="benefit-float w-full md:w-auto" style={{ ['--float-delay' as string]: `${-delay}s` }}>
+          <div className="benefit-card w-full md:w-[500px]" style={{ ['--rot' as string]: `${rot}deg` }}>
+            {children}
+          </div>
         </div>
       </div>
     </div>
@@ -66,7 +71,7 @@ function Texto({ n, title, text, cta }: { n: string; title: ReactNode; text: str
       <span className="rounded-pill bg-brand-black px-[10px] py-1 text-[16px] font-bold leading-[1.25] tracking-[-0.3px] text-brand-yellow md:px-[14px] md:py-[6px] md:text-[22px]">
         {n}
       </span>
-      <h3 className="text-[22px] font-bold leading-[1.25] tracking-[-0.5px] md:text-[40px] md:font-extrabold md:leading-[1.08] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
+      <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] md:text-[40px] md:font-extrabold md:leading-[1.08] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
         {title}
       </h3>
       <p className="text-[17px] leading-[1.5] text-text-secondary lg:text-[20px]">{text}</p>
@@ -155,7 +160,7 @@ export function Beneficios() {
               }
               text="Comodidades, culinária, estilo musical e tipo de local. Acessibilidade, área externa, espaço kids: tudo o que te diferencia ajuda o cliente certo a te escolher."
             />
-            <Visual forma={{ src: forma380, size: 380, left: -26.5, top: -6.45 }} box={{ left: 11.35, top: 33.31, w: 511.212, h: 347.249 }} rot={-2}>
+            <Visual forma={{ src: forma380, size: 380, left: -26.5, top: -6.45 }} box={{ left: 11.35, top: 33.31, w: 511.212, h: 347.249 }} rot={-2} delay={2}>
               <div className="card-solid flex flex-col gap-[14px] overflow-clip p-4 leading-[1.2] md:p-7">
                 {CHIP_GRUPOS.map((g) => (
                   <div key={g.titulo} className="flex flex-col gap-[14px]">
@@ -180,7 +185,7 @@ export function Beneficios() {
               title="Divulgue seus eventos e promoções."
               text="Noite do vinho, happy hour, promo da semana: publica no app e aparece pra quem tá decidindo o rolê."
             />
-            <Visual forma={{ src: forma380, size: 380, left: 200.59, top: -1.42 }} box={{ left: 37.05, top: 34.5, w: 512.643, h: 388.224 }} rot={2}>
+            <Visual forma={{ src: forma380, size: 380, left: 200.59, top: -1.42 }} box={{ left: 37.05, top: 34.5, w: 512.643, h: 388.224 }} rot={2} delay={4}>
               <div className="card-solid flex flex-col overflow-clip pb-7">
                 <Foto
                   avif={`${evento500a} 500w, ${evento1000a} 1000w`}

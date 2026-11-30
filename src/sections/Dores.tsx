@@ -36,7 +36,7 @@ function Card({
     >
       <div className="flex flex-col gap-[10px] px-3 pb-6 md:flex-1 md:py-3 lg:min-h-[261px] lg:flex-none lg:pb-7 lg:pt-0">
         <Numero n={n} />
-        <h3 className="text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">{title}</h3>
+        <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">{title}</h3>
         <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">{text}</p>
       </div>
       <div className="relative mt-auto flex min-h-[200px] flex-col justify-center rounded-[20px] bg-surface-muted p-4 md:mt-0 md:w-[340px] md:shrink-0 lg:mt-auto lg:h-[245px] lg:w-auto lg:p-6">
