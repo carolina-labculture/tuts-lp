@@ -33,11 +33,25 @@ function RoleCard() {
     const el = ref.current;
     if (!el || !('IntersectionObserver' in window)) return;
     setSelected(new Set());
-    const timers: number[] = [];
+    let timers: number[] = [];
+    let played = false;
+    const clear = () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      timers = [];
+    };
+    // Repete a seleção sempre que o card volta à tela; zera quando sai totalmente.
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        io.disconnect();
+        if (!entry) return;
+        if (!entry.isIntersecting) {
+          clear();
+          played = false;
+          setSelected(new Set());
+          setPulse(null);
+          return;
+        }
+        if (played || entry.intersectionRatio < 0.5) return;
+        played = true;
         ALVOS.forEach((idx, k) => {
           timers.push(
             window.setTimeout(() => {
@@ -48,15 +62,15 @@ function RoleCard() {
         });
         timers.push(window.setTimeout(() => setPulse(null), 600 + ALVOS.length * 350 + 300));
       },
-      { threshold: 0.5 },
+      { threshold: [0, 0.5] },
     );
     io.observe(el);
     return () => {
       io.disconnect();
-      timers.forEach((t) => window.clearTimeout(t));
+      clear();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced]);
+  }, [reduced, userTouched]);
 
   const toggle = (i: number) => {
     setUserTouched(true);
