@@ -32,7 +32,9 @@ if (APP_ENV === 'production') {
 
 // ---- Render -------------------------------------------------------------
 const { render } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
-const appHtml = render();
+// Na prévia com BASE=./ o build SSR ainda gera /assets/ absoluto; torna relativo.
+const rendered = render();
+const appHtml = REL ? rendered.replace(/(["\s,(])\/assets\//g, '$1assets/') : rendered;
 let html = await readFile(path.join(dist, 'index.html'), 'utf8');
 
 const indexable = APP_ENV === 'production';
