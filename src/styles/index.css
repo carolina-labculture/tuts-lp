@@ -224,3 +224,14 @@
     mask-image: none;
   }
 }
+
+/* WhatsApp sobe enquanto a barra de cookies está aberta, para não ficar coberto. */
+.wa-float {
+  bottom: calc(var(--cookie-bar-h, 0px) + 20px);
+  transition: bottom 0.25s ease, transform 0.2s;
+}
+@media (min-width: 768px) {
+  .wa-float {
+    bottom: calc(var(--cookie-bar-h, 0px) + 48px);
+  }
+}

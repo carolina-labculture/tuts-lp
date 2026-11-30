@@ -3,7 +3,10 @@ import { LEGAL_LINKS } from '../content/site';
 import { applyConsent, OPEN_PREFS_EVENT, readConsent } from '../lib/consent';
 import { MaybeLink } from './ui';
 
-/** Banner de cookies: aceitar, rejeitar não essenciais, personalizar e revogar (link no rodapé). */
+/**
+ * Barra de cookies fina no rodapé da tela: aceitar, configurar e fechar (fechar = só necessários).
+ * Enquanto aberta, publica a própria altura em --cookie-bar-h para o WhatsApp subir e não ficar coberto.
+ */
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
   const [custom, setCustom] = useState(false);
@@ -26,6 +29,23 @@ export function CookieBanner() {
     return () => window.removeEventListener(OPEN_PREFS_EVENT, open);
   }, []);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = ref.current;
+    if (!visible || !el) {
+      root.style.removeProperty('--cookie-bar-h');
+      return;
+    }
+    const set = () => root.style.setProperty('--cookie-bar-h', `${el.offsetHeight}px`);
+    set();
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(set) : null;
+    ro?.observe(el);
+    return () => {
+      ro?.disconnect();
+      root.style.removeProperty('--cookie-bar-h');
+    };
+  }, [visible, custom]);
+
   if (!visible) return null;
 
   const save = (a: boolean, d: boolean) => {
@@ -35,66 +55,77 @@ export function CookieBanner() {
   };
 
   const btn =
-    'inline-flex h-8 items-center justify-center rounded-pill px-3 text-[12px] font-bold transition-transform duration-200 hover:-translate-y-0.5';
+    'inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg px-4 text-[13px] font-semibold transition-colors duration-200';
+  const outline = `${btn} border-[1.5px] border-brand-black bg-surface-white text-text-primary hover:bg-surface-muted`;
+  const solid = `${btn} border-[1.5px] border-brand-black bg-brand-black text-text-inverse hover:bg-[#333]`;
 
   return (
     <div
       ref={ref}
       role="region"
       aria-labelledby={titleId}
-      className="fixed bottom-[80px] right-3 z-[60] max-h-[calc(100dvh-100px)] w-[min(290px,calc(100%-24px))] overflow-y-auto rounded-[16px] border-2 border-brand-black bg-surface-white p-3 text-text-primary shadow-solid-3 md:bottom-[136px] md:right-12"
+      className="fixed inset-x-0 bottom-0 z-[60] max-h-[70dvh] overflow-y-auto rounded-t-[16px] border-t border-border-default bg-surface-white text-text-primary shadow-[0_-6px_24px_rgba(0,0,0,0.12)]"
     >
-      <h2 id={titleId} className="text-[13px] font-bold leading-[1.3]">
-        Cookies
-      </h2>
-      <p className="mt-1 text-[12px] leading-[1.4] text-text-secondary">
-        Usamos cookies para medir visitas e campanhas, só com a sua permissão. Veja a{' '}
-        <MaybeLink link={LEGAL_LINKS.privacidade} className="font-semibold text-text-primary underline" />.
-      </p>
-      {custom && (
-        <fieldset className="mt-2.5 flex flex-col gap-2 rounded-xl border border-border-default p-2.5">
-          <legend className="sr-only">Categorias de cookies</legend>
-          <label className="flex items-start gap-2 text-[12px]">
-            <input type="checkbox" checked disabled className="mt-0.5 size-4 shrink-0 accent-brand-black" />
-            <span>
-              <strong className="block">Necessários</strong>
-              <span className="text-text-secondary">Sempre ativos. Guardam esta escolha e protegem o formulário.</span>
-            </span>
-          </label>
-          <label className="flex items-start gap-2 text-[12px]">
-            <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-brand-black" />
-            <span>
-              <strong className="block">Medição</strong>
-              <span className="text-text-secondary">Estatísticas de visita e de uso da página.</span>
-            </span>
-          </label>
-          <label className="flex items-start gap-2 text-[12px]">
-            <input type="checkbox" checked={ads} onChange={(e) => setAds(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-brand-black" />
-            <span>
-              <strong className="block">Publicidade</strong>
-              <span className="text-text-secondary">Medição de campanhas e anúncios (Google e Meta).</span>
-            </span>
-          </label>
-        </fieldset>
-      )}
-      <div className="mt-2.5 flex flex-wrap items-center gap-1">
-        {custom ? (
-          <button type="button" className={`${btn} bg-pill-gradient text-text-primary`} onClick={() => save(analytics, ads)}>
-            Salvar
-          </button>
-        ) : (
-          <button type="button" className={`${btn} bg-pill-gradient text-text-primary`} onClick={() => save(true, true)}>
-            Aceitar
-          </button>
-        )}
-        <button type="button" className={`${btn} border-[1.5px] border-brand-black text-text-primary`} onClick={() => save(false, false)}>
-          Rejeitar
+      <div className="relative mx-auto flex max-w-page flex-col gap-3 py-3 pl-4 pr-12 md:flex-row md:items-center md:gap-6 md:py-3.5 md:pl-12 md:pr-16 lg:pl-24">
+        <div className="min-w-0 flex-1">
+          <h2 id={titleId} className="text-[14px] font-bold leading-[1.3]">
+            Privacidade e cookies
+          </h2>
+          <p className="mt-0.5 text-[12.5px] leading-[1.45] text-text-secondary md:text-[13px]">
+            Usamos cookies para melhorar sua navegação e, com a sua permissão, medir visitas e campanhas. Saiba mais na{' '}
+            <MaybeLink link={LEGAL_LINKS.privacidade} className="font-semibold text-text-primary underline" />.
+          </p>
+          {custom && (
+            <fieldset className="mt-2 flex flex-col gap-x-5 gap-y-1.5 text-[13px] md:flex-row md:flex-wrap">
+              <legend className="sr-only">Categorias de cookies</legend>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked disabled className="size-4 shrink-0 accent-brand-black" />
+                <span>
+                  <strong>Necessários</strong> <span className="text-text-secondary">(sempre ativos)</span>
+                </span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} className="size-4 shrink-0 accent-brand-black" />
+                <span>
+                  <strong>Medição</strong> <span className="text-text-secondary">(visitas e uso)</span>
+                </span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={ads} onChange={(e) => setAds(e.target.checked)} className="size-4 shrink-0 accent-brand-black" />
+                <span>
+                  <strong>Publicidade</strong> <span className="text-text-secondary">(Google e Meta)</span>
+                </span>
+              </label>
+            </fieldset>
+          )}
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {custom ? (
+            <button type="button" className={solid} onClick={() => save(analytics, ads)}>
+              Salvar preferências
+            </button>
+          ) : (
+            <>
+              <button type="button" className={outline} onClick={() => setCustom(true)}>
+                Configurar cookies
+              </button>
+              <button type="button" className={solid} onClick={() => save(true, true)}>
+                Aceitar cookies
+              </button>
+            </>
+          )}
+        </div>
+        <button
+          type="button"
+          aria-label="Fechar e recusar cookies opcionais"
+          title="Fechar e recusar cookies opcionais"
+          onClick={() => save(false, false)}
+          className="absolute right-2 top-2 inline-flex size-9 items-center justify-center rounded-full text-text-primary hover:bg-surface-muted md:right-5 md:top-1/2 md:-translate-y-1/2"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
-        {!custom && (
-          <button type="button" className={`${btn} !px-1 text-text-primary underline underline-offset-4`} onClick={() => setCustom(true)}>
-            Personalizar
-          </button>
-        )}
       </div>
     </div>
   );
