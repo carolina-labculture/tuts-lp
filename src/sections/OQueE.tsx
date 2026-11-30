@@ -18,7 +18,7 @@ const CHIPS: Array<{ emoji: string; label: string; alvo: boolean }> = [
 const ALVOS = CHIPS.map((c, i) => (c.alvo ? i : -1)).filter((i) => i >= 0);
 const FINAL = new Set(ALVOS);
 
-/** Chips do "Qual é o seu rolê?": os rosa começam desmarcados e são marcados um a um. */
+/** Chips do "Qual é o seu rolê?": os rosa são marcados um a um conforme a rolagem. */
 function RoleCard() {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -27,50 +27,49 @@ function RoleCard() {
   const [pulse, setPulse] = useState<number | null>(null);
   const [userTouched, setUserTouched] = useState(false);
 
+  // Seleção ligada à rolagem: conforme o card sobe na tela, os chips rosa são marcados um a um;
+  // rolando de volta, são desmarcados. Para quando a pessoa clica num chip.
   useEffect(() => {
     if (reduced || userTouched) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const el = ref.current;
-    if (!el || !('IntersectionObserver' in window)) return;
-    setSelected(new Set());
-    let timers: number[] = [];
-    let played = false;
-    const clear = () => {
-      timers.forEach((t) => window.clearTimeout(t));
-      timers = [];
+    if (!el) return;
+    let raf = 0;
+    let last = -1;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 quando o topo do card está a 85% da altura da tela; 1 quando está a 30%.
+      const start = vh * 0.85;
+      const end = vh * 0.3;
+      const p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+      const count = Math.min(ALVOS.length, Math.floor(p * (ALVOS.length + 0.999)));
+      if (count === last) return;
+      if (count > last && last >= 0) setPulse(ALVOS[count - 1] ?? null);
+      last = count;
+      setSelected(new Set(ALVOS.slice(0, count)));
     };
-    // Repete a seleção sempre que o card volta à tela; zera quando sai totalmente.
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return;
-        if (!entry.isIntersecting) {
-          clear();
-          played = false;
-          setSelected(new Set());
-          setPulse(null);
-          return;
-        }
-        if (played || entry.intersectionRatio < 0.5) return;
-        played = true;
-        ALVOS.forEach((idx, k) => {
-          timers.push(
-            window.setTimeout(() => {
-              setSelected((prev) => new Set(prev).add(idx));
-              setPulse(idx);
-            }, 600 + k * 350),
-          );
-        });
-        timers.push(window.setTimeout(() => setPulse(null), 600 + ALVOS.length * 350 + 300));
-      },
-      { threshold: [0, 0.5] },
-    );
-    io.observe(el);
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
-      io.disconnect();
-      clear();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced, userTouched]);
+
+  // Tira o "pulso" do chip depois da animação curta.
+  useEffect(() => {
+    if (pulse === null) return;
+    const t = window.setTimeout(() => setPulse(null), 320);
+    return () => window.clearTimeout(t);
+  }, [pulse]);
 
   const toggle = (i: number) => {
     setUserTouched(true);

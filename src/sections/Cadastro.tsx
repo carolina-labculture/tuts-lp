@@ -12,7 +12,7 @@ export function Cadastro() {
           <Adesivo>Cadastre seu espaço</Adesivo>
           <h2
             id="cadastro-title"
-            className="text-[32px] font-black leading-[1.06] tracking-[-1px] text-text-primary md:text-[48px] md:font-extrabold md:leading-[1.04] md:tracking-[-1.5px] lg:text-[58px] lg:leading-[1.02] lg:tracking-[-2px]"
+            className="text-balance text-[32px] font-black leading-[1.06] tracking-[-1px] text-text-primary md:text-[48px] md:font-extrabold md:leading-[1.04] md:tracking-[-1.5px] lg:text-[58px] lg:leading-[1.02] lg:tracking-[-2px]"
           >
             Bora colocar seu lugar no mapa?
           </h2>
