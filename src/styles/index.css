@@ -308,3 +308,27 @@
     transform: none;
   }
 }
+
+/* Como funciona: traço e passos ligados à rolagem (ComoFunciona.tsx) */
+.passos-linha {
+  clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0);
+}
+.passo-seg {
+  transform-origin: top;
+  transform: scaleY(var(--seg, 1));
+}
+.js .passo .passo-num {
+  transform: scale(0);
+  transition: transform 0.55s cubic-bezier(0.34, 1.7, 0.64, 1);
+}
+.js .passo .passo-txt {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
+}
+.js .passo[data-on] .passo-num { transform: scale(1); }
+.js .passo[data-on] .passo-txt { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .passo .passo-num,
+  .js .passo .passo-txt { transform: none; opacity: 1; transition: none; }
+}
