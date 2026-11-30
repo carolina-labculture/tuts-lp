@@ -13,14 +13,14 @@ export function Depoimentos() {
         </div>
         {/* Mobile: carrossel com scroll-snap (rolável por toque e teclado). md+: grade. */}
         <ul
-          className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-3 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-7"
+          className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-3 max-md:-mt-3 max-md:pt-3 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-7"
           aria-label="Depoimentos"
           tabIndex={0}
         >
           {TESTIMONIALS.map((t, i) => (
             <li
               key={i}
-              className="reveal card-solid w-[290px] shrink-0 snap-start p-4 md:w-auto md:p-6 lg:min-h-[276px] lg:p-7"
+              className="reveal reveal-fade-mobile card-solid w-[290px] shrink-0 snap-start p-4 md:w-auto md:p-6 lg:min-h-[276px] lg:p-7"
               style={{ ['--reveal-delay' as string]: `${(i % 3) * 100}ms` }}
             >
               <figure className="flex flex-col gap-2">

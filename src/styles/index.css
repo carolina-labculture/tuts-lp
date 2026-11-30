@@ -301,3 +301,10 @@
     bottom: calc(var(--cookie-bar-h, 0px) + 48px);
   }
 }
+
+/* Carrossel de depoimentos no mobile: entrada só com fade (o deslocamento era cortado pela rolagem horizontal). */
+@media (max-width: 767px) {
+  .js .reveal-fade-mobile.reveal {
+    transform: none;
+  }
+}

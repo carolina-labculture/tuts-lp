@@ -34,7 +34,7 @@ export function ParceirosFaq() {
               <MaybeLink
                 link={STORE_LINKS.appStore}
                 onClick={() => track({ event: 'app_store_click', section: 'parceiros' })}
-                className="flex h-12 flex-1 items-center justify-center gap-[10px] rounded-pill bg-brand-black pl-[18px] pr-[22px] text-[15px] font-bold text-text-inverse"
+                className="flex h-12 shrink-0 items-center justify-center gap-[10px] rounded-pill bg-brand-black md:flex-1 pl-[18px] pr-[22px] text-[15px] font-bold text-text-inverse"
               >
                 <img src={appStore48w} alt="" width={24} height={24} className="size-6" />
                 Baixar na App Store
@@ -42,7 +42,7 @@ export function ParceirosFaq() {
               <MaybeLink
                 link={STORE_LINKS.googlePlay}
                 onClick={() => track({ event: 'google_play_click', section: 'parceiros' })}
-                className="flex h-12 flex-1 items-center justify-center gap-[10px] rounded-pill bg-brand-black pl-[18px] pr-[22px] text-[15px] font-bold text-text-inverse"
+                className="flex h-12 shrink-0 items-center justify-center gap-[10px] rounded-pill bg-brand-black md:flex-1 pl-[18px] pr-[22px] text-[15px] font-bold text-text-inverse"
               >
                 <span className="relative size-6 overflow-hidden">
                   <img src={googlePlay72w} alt="" width={35} height={35} className="absolute left-[-31.91%] top-[-23.4%] size-[146.81%] max-w-none" />
