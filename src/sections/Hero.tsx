@@ -46,15 +46,23 @@ export function Hero() {
             alt=""
             className="pointer-events-none absolute left-[-224.33px] top-[-153.97px] size-[920.7px] max-w-none"
           />
-          <div className="absolute left-[75.7px] top-[-34.37px] w-[337.013px] float-slow">
-            <Phone sizes="337px" />
-          </div>
+          {/* Selo fica ATRÁS do celular, como na ordem de camadas do Figma (2154:6693). */}
           <div className="absolute left-[362.48px] top-[-79.78px] flex size-[192.6px] items-center justify-center" aria-hidden="true">
-            <div className="flex size-[167.478px] rotate-[9.41deg] items-center justify-center rounded-full border-[3.865px] border-brand-black bg-brand-yellow spin-slow">
-              <p className="w-[115px] -translate-y-[3px] translate-x-[6px] rotate-[3.69deg] text-center text-[17.142px] font-bold leading-none text-text-primary">
-                Parceria de verdade: acessível e sem comissão
+            <div className="relative size-[167.478px] rotate-[9.41deg] rounded-full border-[3.865px] border-brand-black bg-brand-yellow spin-slow">
+              <p className="absolute left-[calc(50%+6.34px)] top-[calc(50%-47.53px)] flex h-[92.252px] w-[120.559px] -translate-x-1/2 items-center justify-center">
+                <span className="block w-[115.323px] rotate-[3.69deg] text-center text-[17.142px] font-bold leading-none text-text-primary">
+                  Parceria
+                  <br />
+                  de verdade:
+                  <br />
+                  acessível
+                  <br />e sem comissão
+                </span>
               </p>
             </div>
+          </div>
+          <div className="absolute left-[75.7px] top-[-34.37px] w-[337.013px] float-slow">
+            <Phone sizes="337px" />
           </div>
           <Badge className="left-[363px] top-[188px] float-slow-2">Eventos e promoções</Badge>
           <Badge className="left-[360.88px] top-[408.41px] float-slow-3">+50 filtros de busca</Badge>
