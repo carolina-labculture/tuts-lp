@@ -26,6 +26,10 @@ function RoleCard() {
   const [selected, setSelected] = useState<Set<number>>(FINAL);
   const [pulse, setPulse] = useState<number | null>(null);
   const [userTouched, setUserTouched] = useState(false);
+  // Cursorzinho que "clica" em cada chip rosa no momento em que ele é marcado pela rolagem.
+  const chipRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [count, setCount] = useState<number | null>(null);
+  const [cursor, setCursor] = useState<{ x: number; y: number; on: boolean; click: number }>({ x: 0, y: 0, on: false, click: 0 });
 
   // Seleção ligada à rolagem: conforme o card sobe na tela, os chips rosa são marcados um a um;
   // rolando de volta, são desmarcados. Para quando a pessoa clica num chip.
@@ -50,6 +54,7 @@ function RoleCard() {
       if (count > last && last >= 0) setPulse(ALVOS[count - 1] ?? null);
       last = count;
       setSelected(new Set(ALVOS.slice(0, count)));
+      setCount(count);
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
@@ -64,6 +69,38 @@ function RoleCard() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced, userTouched]);
+
+  // Leva o cursor até o chip da vez: ao marcar, ele fica no chip clicado e depois segue para o próximo.
+  const prevCount = useRef<number | null>(null);
+  useEffect(() => {
+    if (count === null || userTouched || reduced) return;
+    const card = ref.current;
+    const posOf = (chipIdx: number | undefined) => {
+      const b = chipIdx === undefined ? null : chipRefs.current[chipIdx];
+      if (!card || !b) return null;
+      const c = card.getBoundingClientRect();
+      const r = b.getBoundingClientRect();
+      return { x: r.left - c.left + r.width * 0.62, y: r.top - c.top + r.height * 0.6 };
+    };
+    const prev = prevCount.current;
+    prevCount.current = count;
+    const timers: number[] = [];
+    if (prev !== null && count > prev) {
+      const at = posOf(ALVOS[count - 1]);
+      if (at) setCursor((cur) => ({ ...at, on: true, click: cur.click + 1 }));
+      const next = posOf(ALVOS[count]);
+      timers.push(
+        window.setTimeout(() => {
+          if (next) setCursor((cur) => ({ ...cur, ...next }));
+          else setCursor((cur) => ({ ...cur, on: false }));
+        }, 750),
+      );
+    } else {
+      const at = posOf(ALVOS[Math.min(count, ALVOS.length - 1)]);
+      if (at) setCursor((cur) => ({ ...cur, ...at, on: count < ALVOS.length }));
+    }
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [count, userTouched, reduced]);
 
   // Tira o "pulso" do chip depois da animação curta.
   useEffect(() => {
@@ -83,7 +120,7 @@ function RoleCard() {
   };
 
   return (
-    <div ref={ref} className="reveal card-solid flex flex-col gap-3 overflow-clip p-4 md:p-6 lg:w-[634px] lg:shrink-0 lg:p-7">
+    <div ref={ref} className="reveal card-solid relative flex flex-col gap-3 overflow-clip p-4 md:p-6 lg:w-[634px] lg:shrink-0 lg:p-7">
       <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">Qual é o seu rolê?</h3>
       <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">
         Uma das funcionalidades que as pessoas mais amam no app é poder personalizar suas experiências.
@@ -95,6 +132,9 @@ function RoleCard() {
             <li key={c.label}>
               <button
                 type="button"
+                ref={(el) => {
+                  chipRefs.current[i] = el;
+                }}
                 aria-pressed={on}
                 onClick={() => toggle(i)}
                 className={cx(
@@ -115,6 +155,26 @@ function RoleCard() {
         })}
         <li className="text-[14px] font-semibold leading-[1.2] text-brand-pink lg:text-[20px]">+ 44 filtros</li>
       </ul>
+      {!reduced && !userTouched && (
+        <span
+          aria-hidden="true"
+          className="role-cursor pointer-events-none absolute left-0 top-0 z-10"
+          data-on={cursor.on ? '' : undefined}
+          style={{ transform: `translate(${cursor.x}px, ${cursor.y}px)` }}
+        >
+          <span key={cursor.click} className={cx('block', cursor.click > 0 && 'role-cursor-click')}>
+            <svg width="26" height="30" viewBox="0 0 26 30" fill="none">
+              <path
+                d="M3 2.5v21.2c0 .9 1 1.3 1.6.7l5-4.9 3.4 7.6c.2.5.8.7 1.3.5l3.1-1.4c.5-.2.7-.8.5-1.3l-3.4-7.5 7-.5c.9-.1 1.2-1.1.6-1.7L4.7 1.8C4.1 1.2 3 1.6 3 2.5Z"
+                fill="#0A0A0A"
+                stroke="#fff"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </span>
+      )}
     </div>
   );
 }

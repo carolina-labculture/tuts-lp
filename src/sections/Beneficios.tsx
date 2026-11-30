@@ -2,26 +2,29 @@ import type { ReactNode } from 'react';
 import forma380 from '../assets/icons/forma-rosa-380.svg';
 import forma260 from '../assets/icons/forma-rosa-260.svg';
 import whats from '../assets/icons/icon-whatsapp-24.svg';
-import perfil480a from '../assets/img/foto-perfil-480.avif';
-import perfil960a from '../assets/img/foto-perfil-960.avif';
 import perfil480w from '../assets/img/foto-perfil-480.webp';
-import perfil960w from '../assets/img/foto-perfil-960.webp';
-import evento500a from '../assets/img/foto-evento-500.avif';
-import evento1000a from '../assets/img/foto-evento-1000.avif';
+import perfil720w from '../assets/img/foto-perfil-720.webp';
 import evento500w from '../assets/img/foto-evento-500.webp';
-import evento1000w from '../assets/img/foto-evento-1000.webp';
+import evento750w from '../assets/img/foto-evento-750.webp';
 import { SectionHeading } from '../components/SectionHeading';
 import { ButtonPill, cx } from '../components/ui';
 
 const SIZES = '(min-width: 768px) 452px, calc(100vw - 76px)';
 
-function Foto({ avif, webp, fallback, alt, className }: { avif: string; webp: string; fallback: string; alt: string; className: string }) {
+// Só WebP: aceito no compartilhamento público e suportado por todos os navegadores atuais.
+function Foto({ srcSet, fallback, alt, className }: { srcSet: string; fallback: string; alt: string; className: string }) {
   return (
-    <picture>
-      <source type="image/avif" srcSet={avif} sizes={SIZES} />
-      <source type="image/webp" srcSet={webp} sizes={SIZES} />
-      <img src={fallback} alt={alt} width={1536} height={1024} loading="lazy" decoding="async" className={className} />
-    </picture>
+    <img
+      src={fallback}
+      srcSet={srcSet}
+      sizes={SIZES}
+      alt={alt}
+      width={1536}
+      height={1024}
+      loading="lazy"
+      decoding="async"
+      className={className}
+    />
   );
 }
 
@@ -133,9 +136,8 @@ export function Beneficios() {
             <Visual forma={{ src: forma380, size: 380, left: 190, top: 30 }} box={{ left: 15.59, top: 61.24, w: 510.793, h: 335.256 }} rot={2}>
               <div className="card-solid flex flex-col gap-[14px] p-4 md:p-6">
                 <Foto
-                  avif={`${perfil480a} 480w, ${perfil960a} 960w`}
-                  webp={`${perfil480w} 480w, ${perfil960w} 960w`}
-                  fallback={perfil960w}
+                  srcSet={`${perfil480w} 480w, ${perfil720w} 720w`}
+                  fallback={perfil720w}
                   alt="Exemplo de foto da fachada de um restaurante no perfil do Tuts"
                   className="h-[180px] w-full rounded-[24px] object-cover"
                 />
@@ -188,9 +190,8 @@ export function Beneficios() {
             <Visual forma={{ src: forma380, size: 380, left: 200.59, top: -1.42 }} box={{ left: 37.05, top: 34.5, w: 512.643, h: 388.224 }} rot={2} delay={4}>
               <div className="card-solid flex flex-col overflow-clip pb-7">
                 <Foto
-                  avif={`${evento500a} 500w, ${evento1000a} 1000w`}
-                  webp={`${evento500w} 500w, ${evento1000w} 1000w`}
-                  fallback={evento1000w}
+                  srcSet={`${evento500w} 500w, ${evento750w} 750w`}
+                  fallback={evento750w}
                   alt="Exemplo de evento divulgado no app: Noite do Vinho"
                   className="h-[220px] w-full object-cover"
                 />

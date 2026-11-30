@@ -10,9 +10,9 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Falar com o Tuts no WhatsApp (abre em nova aba)"
       onClick={() => track({ event: 'whatsapp_click', section: 'flutuante' })}
-      className="wa-float fixed right-5 z-30 flex size-12 items-center justify-center rounded-full bg-whatsapp shadow-[0_9px_22.5px_rgba(0,0,0,0.25)] hover:scale-105 md:right-12 md:size-[72px]"
+      className="wa-float fixed right-5 z-30 flex size-[60px] items-center justify-center rounded-full bg-whatsapp shadow-[0_9px_22.5px_rgba(0,0,0,0.25)] hover:scale-105 md:right-12 md:size-[72px]"
     >
-      <img src={icon} alt="" width={36} height={36} className="size-6 md:size-9" />
+      <img src={icon} alt="" width={36} height={36} className="size-8 md:size-9" />
     </a>
   );
 }

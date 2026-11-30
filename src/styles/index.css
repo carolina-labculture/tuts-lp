@@ -332,3 +332,20 @@
   .js .passo .passo-num,
   .js .passo .passo-txt { transform: none; opacity: 1; transition: none; }
 }
+
+/* Cursor que "clica" nos chips do "Qual é o seu rolê?" (OQueE.tsx) */
+.role-cursor {
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.35s ease;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+.role-cursor[data-on] { opacity: 1; }
+.role-cursor-click { animation: cursor-click 0.45s ease-out; transform-origin: 3px 2px; }
+@keyframes cursor-click {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.8); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .role-cursor { display: none; }
+}

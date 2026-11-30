@@ -44,12 +44,12 @@ html = html
   .replace('<!--app-canonical-->', SITE_URL ? `<link rel="canonical" href="${SITE_URL}/" />\n    <meta property="og:url" content="${SITE_URL}/" />` : '')
   .replace('<!--app-og-image-->', SITE_URL ? `<meta property="og:image" content="${SITE_URL}/og-image.jpg" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />` : '<meta property="og:image" content="/og-image.jpg" />');
 
-// Pré-carrega a imagem LCP (mockup do celular) no formato AVIF.
+// Pré-carrega a imagem LCP (mockup do celular) em WebP.
 const assets = await readdir(path.join(dist, 'assets'));
-const lcp = assets.find((f) => /^hero-mockup-680-.*\.avif$/.test(f));
+const lcp = assets.find((f) => /^hero-mockup-680-.*\.webp$/.test(f));
 html = html.replace(
   '<!--app-preload-->',
-  lcp ? `<link rel="preload" as="image" type="image/avif" href="${A}${lcp}" imagesrcset="${A}${assets.find((f) => /^hero-mockup-340-.*\.avif$/.test(f))} 340w, ${A}${lcp} 680w" imagesizes="(min-width: 768px) 337px, 309px" fetchpriority="high" />` : '',
+  lcp ? `<link rel="preload" as="image" type="image/webp" href="${A}${lcp}" imagesrcset="${A}${assets.find((f) => /^hero-mockup-340-.*\.webp$/.test(f))} 340w, ${A}${lcp} 680w" imagesizes="(min-width: 768px) 337px, 309px" fetchpriority="high" />` : '',
 );
 if (REL) html = html.replace(/href="\/(favicon-32\.png|apple-touch-icon\.png|og-image\.jpg)"/g, 'href="$1"').replace('content="/og-image.jpg"', 'content="og-image.jpg"');
 await writeFile(path.join(dist, 'index.html'), html);

@@ -62,7 +62,7 @@ export function Hero() {
             </div>
           </div>
           <div className="absolute left-[75.7px] top-[-34.37px] w-[337.013px] float-slow">
-            <Phone sizes="337px" />
+            <Phone sizes="(max-width: 767px) 1px, 337px" />
           </div>
           <Badge className="left-[363px] top-[188px] float-slow-2">Eventos e promoções</Badge>
           <Badge className="left-[360.88px] top-[408.41px] float-slow-3">+50 filtros de busca</Badge>
@@ -74,7 +74,7 @@ export function Hero() {
         {/* Colagem — mobile: celular cortado */}
         <div className="relative mt-6 h-[364px] overflow-hidden md:hidden">
           <div className="absolute left-1/2 top-[2px] w-[309px] -translate-x-1/2">
-            <Phone sizes="309px" />
+            <Phone sizes="(min-width: 768px) 1px, 309px" />
           </div>
         </div>
       </div>
