@@ -34,10 +34,7 @@ export function Cadastro() {
           </p>
         </div>
         <div className="reveal w-full rounded-[24px] border-2 border-brand-black bg-surface-white px-5 py-6 shadow-solid-8 md:mx-auto md:max-w-[560px] md:p-9 lg:mx-0 lg:w-[560px] lg:shrink-0 lg:rounded-card">
-          <h3 className="mb-[18px] text-[22px] font-bold leading-[1.25] tracking-[-0.5px] text-text-primary lg:text-[26px]">
-            Se preferir, deixe seus dados e entramos em contato.
-          </h3>
-          <LeadForm />
+          <LeadForm title="Se preferir, deixe seus dados e entramos em contato." />
         </div>
       </div>
     </section>

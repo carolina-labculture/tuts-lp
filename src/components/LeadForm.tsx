@@ -88,7 +88,7 @@ function Field({
 const inputBase =
   'h-12 w-full rounded-pill border-[1.5px] bg-surface-white px-4 text-[17px] leading-[1.55] text-text-primary placeholder:text-text-secondary transition-[border-color,box-shadow] focus:outline-none focus-visible:outline-none focus:shadow-[0_0_0_3px_rgba(230,58,166,0.35)] disabled:cursor-not-allowed disabled:opacity-60';
 
-export function LeadForm() {
+export function LeadForm({ title }: { title?: string } = {}) {
   const uid = useId();
   const ids = {
     nome: `${uid}-nome`,
@@ -293,6 +293,10 @@ export function LeadForm() {
   const border = (k: LeadFieldName) => (errors[k] ? 'border-[#B3006B] border-2' : 'border-brand-black');
 
   return (
+    <>
+    {title && (
+      <h3 className="mb-[18px] text-[22px] font-bold leading-[1.25] tracking-[-0.5px] text-text-primary lg:text-[26px]">{title}</h3>
+    )}
     <form
       ref={formRef}
       noValidate
@@ -464,6 +468,7 @@ export function LeadForm() {
         </p>
       )}
     </form>
+    </>
   );
 }
 

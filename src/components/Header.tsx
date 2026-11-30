@@ -61,7 +61,9 @@ export function Header() {
   }, []);
 
   return (
-    <header className="on-dark fixed inset-x-0 top-0 z-40 md:border-b md:border-white/5 bg-brand-black md:bg-[rgba(10,10,10,0.75)] md:backdrop-blur-[12px]">
+    <header className="on-dark fixed inset-x-0 top-0 z-40 border-b border-white/5">
+      {/* Vidro em camada própria: backdrop-filter no <header> prenderia o menu mobile (position: fixed) dentro dele. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[rgba(10,10,10,0.75)] backdrop-blur-[12px]" />
       <a href="#conteudo" className="sr-only-focusable absolute left-4 top-2 z-50 rounded bg-brand-yellow px-3 py-2 font-semibold text-text-primary">
         Pular para o conteúdo
       </a>
