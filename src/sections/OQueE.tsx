@@ -120,12 +120,12 @@ function RoleCard() {
   };
 
   return (
-    <div ref={ref} className="reveal card-solid relative flex flex-col gap-3 overflow-clip p-4 md:p-6 lg:w-[634px] lg:shrink-0 lg:p-7">
-      <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">Qual é o seu rolê?</h3>
-      <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">
+    <div ref={ref} className="reveal card-solid relative flex flex-col gap-3 overflow-clip p-4 md:p-6 lg:w-[556px] lg:shrink-0 lg:p-6">
+      <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[23px]">Qual é o seu rolê?</h3>
+      <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[15.5px]">
         Uma das funcionalidades que as pessoas mais amam no app é poder personalizar suas experiências.
       </p>
-      <ul className="flex flex-wrap items-center gap-2 lg:gap-3" aria-label="Exemplos de filtros de mood">
+      <ul className="flex flex-wrap items-center gap-2 lg:gap-2.5" aria-label="Exemplos de filtros de mood">
         {CHIPS.map((c, i) => {
           const on = selected.has(i);
           return (
@@ -138,14 +138,14 @@ function RoleCard() {
                 aria-pressed={on}
                 onClick={() => toggle(i)}
                 className={cx(
-                  'flex h-10 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 px-3 text-[14px] font-semibold leading-[1.2] transition-[background-color,border-color,color,box-shadow,transform] duration-500 ease-out lg:h-12 lg:gap-2 lg:px-[18px] lg:text-[20px]',
+                  'flex h-10 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 px-3 text-[14px] font-semibold leading-[1.2] transition-[background-color,border-color,color,box-shadow,transform] duration-500 ease-out lg:h-11 lg:gap-2 lg:px-4 lg:text-[17.5px]',
                   on
                     ? 'border-brand-pink bg-tag-bg text-pink-text shadow-solid-pink-3'
                     : 'border-brand-black bg-surface-white text-text-primary shadow-solid-3',
                   pulse === i && 'motion-safe:animate-[chip-press_0.55s_ease-out]',
                 )}
               >
-                <span aria-hidden="true" className="text-[14px] lg:text-[22px]">
+                <span aria-hidden="true" className="text-[14px] lg:text-[19px]">
                   {c.emoji}
                 </span>
                 {c.label}
@@ -153,7 +153,7 @@ function RoleCard() {
             </li>
           );
         })}
-        <li className="text-[14px] font-semibold leading-[1.2] text-brand-pink lg:text-[20px]">+ 44 filtros</li>
+        <li className="text-[14px] font-semibold leading-[1.2] text-brand-pink lg:text-[17.5px]">+ 44 filtros</li>
       </ul>
       {!reduced && !userTouched && (
         <span
