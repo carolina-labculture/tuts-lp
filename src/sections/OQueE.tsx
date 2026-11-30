@@ -140,7 +140,7 @@ const RESPOSTAS = [
 
 export function OQueE() {
   return (
-    <section id="o-que-e" aria-labelledby="oque-title" className="section-y bg-surface-muted">
+    <section id="o-que-e" aria-labelledby="oque-title" className="section-y bg-surface-muted max-md:pb-24">
       <div className="container-page flex flex-col gap-10 lg:gap-16">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
           <div className="flex flex-col gap-6 lg:min-w-0 lg:flex-1">
