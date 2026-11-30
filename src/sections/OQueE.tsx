@@ -216,7 +216,7 @@ export function OQueE() {
           {RESPOSTAS.map((r, i) => (
             <li
               key={r.title}
-              className="reveal card-solid flex flex-col gap-3 p-4 md:p-6 lg:p-7"
+              className="reveal card-solid flex flex-col gap-3 p-4 pb-7 md:p-6 md:pb-8 lg:p-7 lg:pb-9"
               style={{ ['--reveal-delay' as string]: `${i * 120}ms` }}
             >
               <span className="flex size-14 items-center justify-center rounded-full border-2 border-brand-black bg-brand-yellow">

@@ -58,7 +58,7 @@ function Visual({
         className="benefit-box md:absolute md:flex md:items-center md:justify-center"
         style={{ ['--l' as string]: `${box.left}px`, ['--t' as string]: `${box.top}px`, ['--w' as string]: `${box.w}px`, ['--h' as string]: `${box.h}px` }}
       >
-        <div className="benefit-float w-full md:w-auto" style={{ ['--float-delay' as string]: `${-delay}s` }}>
+        <div className="benefit-float w-full max-md:mx-auto max-md:max-w-[340px] md:w-auto" style={{ ['--float-delay' as string]: `${-delay}s` }}>
           <div className="benefit-card w-full md:w-[500px]" style={{ ['--rot' as string]: `${rot}deg` }}>
             {children}
           </div>
@@ -71,7 +71,7 @@ function Visual({
 function Texto({ n, title, text, cta }: { n: string; title: ReactNode; text: string; cta?: boolean }) {
   return (
     <div className="reveal flex flex-col items-start gap-3 lg:min-w-0 lg:flex-1 lg:gap-4">
-      <span className="rounded-pill bg-brand-black px-[10px] py-1 text-[16px] font-bold leading-[1.25] tracking-[-0.3px] text-brand-yellow md:px-[14px] md:py-[6px] md:text-[22px]">
+      <span className="rounded-pill bg-brand-black px-3 py-[5px] text-[19px] font-bold leading-[1.25] tracking-[-0.3px] text-brand-yellow md:px-[14px] md:py-[6px] md:text-[22px]">
         {n}
       </span>
       <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] md:text-[40px] md:font-extrabold md:leading-[1.08] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
@@ -134,19 +134,19 @@ export function Beneficios() {
               text="Fotos, cardápio, horários e endereço com rota no mapa. Quem abre já vê se tá aberto."
             />
             <Visual forma={{ src: forma380, size: 380, left: 190, top: 30 }} box={{ left: 15.59, top: 61.24, w: 510.793, h: 335.256 }} rot={2}>
-              <div className="card-solid flex flex-col gap-[14px] p-4 md:p-6">
+              <div className="card-solid flex flex-col gap-[10px] p-3.5 md:gap-[14px] md:p-6">
                 <Foto
                   srcSet={`${perfil480w} 480w, ${perfil720w} 720w`}
                   fallback={perfil720w}
                   alt="Exemplo de foto da fachada de um restaurante no perfil do Tuts"
-                  className="h-[180px] w-full rounded-[24px] object-cover"
+                  className="h-[150px] w-full rounded-[18px] object-cover md:h-[180px] md:rounded-[24px]"
                 />
-                <p className="text-[26px] font-bold leading-[1.25] tracking-[-0.5px]">Nome do seu restaurante</p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-pill bg-status-open-bg px-[10px] py-1 text-[14px] font-semibold leading-[1.2] text-status-open">
+                <p className="text-[18px] font-bold leading-[1.25] tracking-[-0.3px] md:text-[26px] md:tracking-[-0.5px]">Nome do seu restaurante</p>
+                <div className="flex flex-wrap items-center gap-2 md:gap-3">
+                  <span className="rounded-pill bg-status-open-bg px-2 py-[3px] text-[12px] md:px-[10px] md:py-1 md:text-[14px] font-semibold leading-[1.2] text-status-open">
                     Aberto até às 23:00
                   </span>
-                  <span className="text-[14px] font-semibold leading-[1.2] text-brand-pink">Abrir no mapa</span>
+                  <span className="text-[12px] font-semibold leading-[1.2] text-brand-pink md:text-[14px]">Abrir no mapa</span>
                 </div>
               </div>
             </Visual>
@@ -163,13 +163,13 @@ export function Beneficios() {
               text="Comodidades, culinária, estilo musical e tipo de local. Acessibilidade, área externa, espaço kids: tudo o que te diferencia ajuda o cliente certo a te escolher."
             />
             <Visual forma={{ src: forma380, size: 380, left: -26.5, top: -6.45 }} box={{ left: 11.35, top: 33.31, w: 511.212, h: 347.249 }} rot={-2} delay={2}>
-              <div className="card-solid flex flex-col gap-[14px] overflow-clip p-4 leading-[1.2] md:p-7">
+              <div className="card-solid flex flex-col gap-[10px] overflow-clip p-3.5 leading-[1.2] md:gap-[14px] md:p-7">
                 {CHIP_GRUPOS.map((g) => (
-                  <div key={g.titulo} className="flex flex-col gap-[14px]">
-                    <p className="text-[17px] font-bold tracking-overline text-text-secondary">{g.titulo}</p>
-                    <ul className="flex flex-wrap gap-2 text-[12px] font-semibold md:text-[14px]">
+                  <div key={g.titulo} className="flex flex-col gap-2 md:gap-[14px]">
+                    <p className="text-[12px] font-bold tracking-overline text-text-secondary md:text-[17px]">{g.titulo}</p>
+                    <ul className="flex flex-wrap gap-1.5 text-[11px] font-semibold md:gap-2 md:text-[14px]">
                       {g.chips.map(([e, l]) => (
-                        <li key={l} className="flex items-center gap-1 whitespace-nowrap rounded-pill bg-surface-muted p-2">
+                        <li key={l} className="flex items-center gap-1 whitespace-nowrap rounded-pill bg-surface-muted px-2 py-1.5 md:p-2">
                           <span aria-hidden="true">{e}</span>
                           {l}
                         </li>
@@ -188,19 +188,19 @@ export function Beneficios() {
               text="Noite do vinho, happy hour, promo da semana: publica no app e aparece pra quem tá decidindo o rolê."
             />
             <Visual forma={{ src: forma380, size: 380, left: 200.59, top: -1.42 }} box={{ left: 37.05, top: 34.5, w: 512.643, h: 388.224 }} rot={2} delay={4}>
-              <div className="card-solid flex flex-col overflow-clip pb-7">
+              <div className="card-solid flex flex-col overflow-clip pb-4 md:pb-7">
                 <Foto
                   srcSet={`${evento500w} 500w, ${evento750w} 750w`}
                   fallback={evento750w}
                   alt="Exemplo de evento divulgado no app: Noite do Vinho"
-                  className="h-[220px] w-full object-cover"
+                  className="h-[160px] w-full object-cover md:h-[220px]"
                 />
-                <div className="flex flex-col items-start gap-2 px-4 pt-5 md:px-7">
-                  <span className="rounded-pill bg-brand-pink px-3 py-[5px] text-[14px] font-semibold leading-[1.2] text-text-inverse">
+                <div className="flex flex-col items-start gap-1.5 px-3.5 pt-3.5 md:gap-2 md:px-7 md:pt-5">
+                  <span className="rounded-pill bg-brand-pink px-2.5 py-[3px] text-[12px] md:px-3 md:py-[5px] md:text-[14px] font-semibold leading-[1.2] text-text-inverse">
                     Sexta · 20:00
                   </span>
-                  <p className="text-[26px] font-bold leading-[1.25] tracking-[-0.5px]">Noite do Vinho</p>
-                  <p className="text-[15px] leading-[1.5] text-text-secondary">No seu estabelecimento · aba Eventos do app</p>
+                  <p className="text-[18px] font-bold leading-[1.25] tracking-[-0.3px] md:text-[26px] md:tracking-[-0.5px]">Noite do Vinho</p>
+                  <p className="text-[12.5px] leading-[1.5] text-text-secondary md:text-[15px]">No seu estabelecimento · aba Eventos do app</p>
                 </div>
               </div>
             </Visual>
@@ -214,15 +214,15 @@ export function Beneficios() {
               text="Quem quiser pedir chega direto no seu link. Sem intermediário e sem comissão do Tuts."
             />
             <Visual forma={{ src: forma260, size: 260, left: -15, top: 61.36 }} box={{ left: 21.84, top: 84.85, w: 507.827, h: 250.308 }} rot={-2}>
-              <div className="card-solid flex flex-col gap-[18px] p-4 md:p-7">
-                <p className="text-center text-[22px] font-bold leading-[1.25] tracking-[-0.5px] md:text-left md:text-[26px]">Pedido direto com você</p>
-                <span className="flex items-center justify-center gap-3 rounded-[14px] bg-whatsapp px-5 py-[14px] text-[16px] font-bold leading-none text-text-inverse">
-                  <img src={whats} alt="" width={24} height={24} className="size-6" />
+              <div className="card-solid flex flex-col gap-3 p-3.5 md:gap-[18px] md:p-7">
+                <p className="text-center text-[18px] font-bold leading-[1.25] tracking-[-0.3px] md:text-left md:text-[26px] md:tracking-[-0.5px]">Pedido direto com você</p>
+                <span className="flex items-center justify-center gap-2 rounded-[12px] bg-whatsapp px-4 py-[10px] text-[14px] font-bold leading-none text-text-inverse md:gap-3 md:rounded-[14px] md:px-5 md:py-[14px] md:text-[16px]">
+                  <img src={whats} alt="" width={24} height={24} className="size-5 md:size-6" />
                   Seu link delivery
                 </span>
-                <p className="flex items-center gap-3">
-                  <span className="text-[40px] font-extrabold leading-[1.08] tracking-[-1.5px] text-brand-pink md:text-[48px]">0%</span>
-                  <span className="text-[15px] leading-[1.55] text-text-secondary md:text-[17px]">de comissão cobrada pelo Tuts</span>
+                <p className="flex items-center gap-2 md:gap-3">
+                  <span className="text-[30px] font-extrabold leading-[1.08] tracking-[-1.5px] text-brand-pink md:text-[48px]">0%</span>
+                  <span className="text-[13px] leading-[1.45] text-text-secondary md:text-[17px] md:leading-[1.55]">de comissão cobrada pelo Tuts</span>
                 </p>
               </div>
             </Visual>
