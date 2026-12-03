@@ -10,8 +10,8 @@ const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean)
 export { cx };
 
 /**
- * Botão pílula com gradiente (Button Pill V2) e seta num círculo preto; no hover sobe um pouco
- * com uma sombra sólida discreta. Todos os "Cadastrar" levam ao formulário.
+ * Botão pílula com gradiente (Button Pill V2) e seta num círculo preto, com sombra sólida curta
+ * (a mesma linguagem dos cards); no hover sobe e a sombra cresce. Todos os "Cadastrar" levam ao formulário.
  * `sm` é a versão compacta do header.
  */
 export function ButtonPill({
@@ -36,7 +36,7 @@ export function ButtonPill({
       onClick={() => track({ event: 'cta_click', cta_id: ctaId, section })}
       className={cx(
         'btn-cta group relative inline-flex items-center justify-center rounded-pill bg-pill-gradient font-bold text-text-primary',
-        sm ? 'h-11 gap-2 px-5 text-[15px] lg:text-[16px]' : 'h-[52px] gap-3 pl-7 pr-[6px] text-[16px] lg:h-14 lg:text-[18px]',
+        sm ? 'h-11 gap-2 px-5 text-[15px] lg:text-[16px]' : 'h-14 gap-3 pl-8 pr-[7px] text-[17px] lg:h-[62px] lg:pl-9 lg:pr-2 lg:text-[19px]',
         size === 'lg' && 'lg:text-[20px]',
         className,
       )}
@@ -45,7 +45,7 @@ export function ButtonPill({
       {sm ? (
         <img src={arrowRight} alt="" width={20} height={20} className="size-5 transition-transform duration-200 group-hover:translate-x-1" />
       ) : (
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-black lg:size-11">
+        <span className="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-brand-black lg:size-[46px]">
           <img src={arrowRightWhite} alt="" width={20} height={20} className="size-[18px] transition-transform duration-200 group-hover:translate-x-0.5" />
         </span>
       )}

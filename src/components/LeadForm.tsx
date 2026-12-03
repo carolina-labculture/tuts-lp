@@ -474,7 +474,7 @@ export function LeadForm({ title }: { title?: string } = {}) {
       <button
         type="submit"
         disabled={submitting}
-        className="btn-cta group inline-flex h-[52px] w-full items-center justify-center gap-[10px] rounded-pill bg-pill-gradient text-[18px] font-bold text-text-primary disabled:cursor-wait disabled:opacity-80 lg:h-14"
+        className="btn-cta group inline-flex h-14 w-full items-center justify-center gap-[10px] rounded-pill bg-pill-gradient text-[18px] font-bold text-text-primary disabled:cursor-wait disabled:opacity-80 lg:h-[60px]"
       >
         {submitting ? (
           <>
