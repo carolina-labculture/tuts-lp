@@ -3,7 +3,7 @@ import iconFiltros from '../assets/icons/icon-filtros.svg';
 import iconAlvo from '../assets/icons/icon-alvo.svg';
 import iconPorcento from '../assets/icons/icon-porcento.svg';
 import { SectionHeading } from '../components/SectionHeading';
-import { ButtonPill, cx } from '../components/ui';
+import { ButtonPill, IconMask, cx } from '../components/ui';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import logoTuts from '../assets/img/logo-tuts-240.webp';
 import formaRosa from '../assets/icons/forma-rosa-260.svg';
@@ -32,6 +32,8 @@ function RoleCard() {
   // Cursorzinho que "clica" em cada chip rosa no momento em que ele é marcado pela rolagem.
   const chipRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const [count, setCount] = useState<number | null>(null);
+  // true quando a rolagem já marcou todos os chips: a partir daí o efeito reinicia sozinho, em loop.
+  const [full, setFull] = useState(false);
   const [cursor, setCursor] = useState<{ x: number; y: number; on: boolean; click: number }>({ x: 0, y: 0, on: false, click: 0 });
 
   // Seleção ligada à rolagem: conforme o card sobe na tela, os chips rosa são marcados um a um;
@@ -58,6 +60,7 @@ function RoleCard() {
       last = count;
       setSelected(new Set(ALVOS.slice(0, count)));
       setCount(count);
+      setFull(count === ALVOS.length);
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
@@ -104,6 +107,40 @@ function RoleCard() {
     }
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [count, userTouched, reduced]);
+
+  // Loop: com tudo marcado, espera um tempo, desmarca e volta a marcar um a um (só com o card na tela).
+  useEffect(() => {
+    if (!full || reduced || userTouched) return;
+    const el = ref.current;
+    let t = 0;
+    let c = ALVOS.length;
+    const naTela = () => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight;
+    };
+    const tick = () => {
+      if (c >= ALVOS.length) {
+        if (!naTela()) {
+          t = window.setTimeout(tick, 1000);
+          return;
+        }
+        c = 0;
+        setSelected(new Set());
+        setCount(0);
+        t = window.setTimeout(tick, 1100);
+        return;
+      }
+      c += 1;
+      setSelected(new Set(ALVOS.slice(0, c)));
+      setPulse(ALVOS[c - 1] ?? null);
+      setCount(c);
+      t = window.setTimeout(tick, c >= ALVOS.length ? 3200 : 950);
+    };
+    t = window.setTimeout(tick, 3200);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [full, reduced, userTouched]);
 
   // Tira o "pulso" do chip depois da animação curta.
   useEffect(() => {
@@ -232,8 +269,8 @@ export function OQueE() {
               className="reveal card-solid flex flex-col gap-3 p-4 pb-7 md:p-6 md:pb-8 lg:p-7 lg:pb-9"
               style={{ ['--reveal-delay' as string]: `${i * 120}ms` }}
             >
-              <span className="flex size-14 items-center justify-center rounded-full border-2 border-brand-black bg-brand-yellow">
-                <img src={r.icon} alt="" width={22} height={22} className="size-[22px]" />
+              <span className="flex size-14 items-center justify-center rounded-full border-2 border-brand-black bg-brand-black text-brand-yellow">
+                <IconMask src={r.icon} className="size-[24px]" />
               </span>
               <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">{r.title}</h3>
               <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">{r.text}</p>

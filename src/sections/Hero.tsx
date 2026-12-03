@@ -20,26 +20,26 @@ export function Hero() {
         <div className="relative z-10 flex flex-col gap-6 lg:min-w-0 lg:flex-1 lg:gap-10 lg:pt-4">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-5">
-              <Adesivo tone="dark">Tuts App Brasil</Adesivo>
-              <h1 id="hero-title" className="text-[clamp(26px,8.2vw,32px)] md:max-w-[600px] lg:max-w-none font-extrabold leading-[1.08] tracking-[-1px] text-text-inverse md:text-[44px] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
+              <Adesivo tone="dark" className="hero-in [--d:0.05s]">Tuts App Brasil</Adesivo>
+              <h1 id="hero-title" className="hero-in [--d:0.18s] text-[clamp(26px,8.2vw,32px)] md:max-w-[600px] lg:max-w-none font-extrabold leading-[1.08] tracking-[-1px] text-text-inverse md:text-[44px] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
                 Do ambiente ao cardápio, cada detalhe do seu espaço ganha{' '}
-                <span className="mt-[6px] inline-block whitespace-nowrap rounded-[10px] bg-surface-base pb-1 pl-2 pr-[10px] text-text-primary md:mt-5 lg:rounded-[14px] lg:pb-2 lg:pl-[14px] lg:pr-[18px] lg:pt-[2px]">
+                <span className="hero-destaque mt-[6px] inline-block whitespace-nowrap rounded-[10px] bg-surface-base pb-1 pl-2 pr-[10px] text-text-primary md:mt-5 lg:rounded-[14px] lg:pb-2 lg:pl-[14px] lg:pr-[18px] lg:pt-[2px]">
                   destaque no Tuts.
                 </span>
               </h1>
             </div>
-            <p className="text-[17px] leading-[1.55] text-text-inverse-muted md:max-w-[560px]">
+            <p className="hero-in [--d:0.75s] text-[17px] leading-[1.55] text-text-inverse-muted md:max-w-[560px]">
               Música ao vivo, happy hour... No Tuts, as pessoas escolhem o rolê pelo que querem viver. Coloque o seu
               estabelecimento no caminho delas, no momento exato da busca.
             </p>
           </div>
-          <div>
+          <div className="hero-in [--d:0.9s]">
             <ButtonPill label="Cadastrar meu espaço" ctaId="hero_cadastrar" section="hero" className="w-full md:w-auto" />
           </div>
         </div>
 
         {/* Colagem — desktop/tablet */}
-        <div className="relative mx-auto mt-16 hidden h-[620px] w-[540px] shrink-0 md:block lg:mt-0 lg:h-[527px] lg:w-[459px] xl:h-[620px] xl:w-[540px]">
+        <div className="hero-colagem relative mx-auto mt-16 hidden h-[620px] w-[540px] shrink-0 md:block lg:mt-0 lg:h-[527px] lg:w-[459px] xl:h-[620px] xl:w-[540px]">
           <div className="absolute left-0 top-0 h-[620px] w-[540px] origin-top-left lg:scale-[0.85] xl:scale-100">
           <img
             src={forma}
@@ -72,7 +72,7 @@ export function Hero() {
         </div>
 
         {/* Colagem — mobile: celular cortado */}
-        <div className="relative mt-6 h-[364px] overflow-hidden md:hidden">
+        <div className="hero-colagem relative mt-6 h-[364px] overflow-hidden md:hidden">
           <div className="absolute left-1/2 top-[2px] w-[309px] -translate-x-1/2">
             <Phone sizes="(min-width: 768px) 1px, 309px" />
           </div>
