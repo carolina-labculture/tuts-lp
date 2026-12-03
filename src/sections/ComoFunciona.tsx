@@ -93,7 +93,7 @@ export function ComoFunciona() {
                 <span
                   className={cx(
                     'passo-num relative flex size-[52px] shrink-0 items-center justify-center rounded-full text-[22px] font-bold leading-[1.25] tracking-[-0.5px] md:size-16 lg:size-[76px] lg:text-[26px]',
-                    i === 3 ? 'bg-brand-pink text-text-inverse' : 'bg-brand-yellow text-text-primary',
+                    i === 3 ? 'passo-final bg-brand-yellow text-text-primary' : 'bg-brand-pink text-text-inverse',
                   )}
                   aria-hidden="true"
                 >
