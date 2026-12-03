@@ -18,9 +18,9 @@ export function Footer() {
             <img src={logo} alt="Tuts" width={240} height={91} loading="lazy" className="h-[29px] w-[76px] md:h-11 md:w-[114px]" />
             <p className="text-[15px] leading-[1.4] text-text-inverse-muted">Descubra, escolha, aproveite.</p>
           </div>
-          <div className="flex flex-col gap-5 md:items-end">
-            <SocialLinks className="gap-x-5 md:gap-x-8" />
-            <div className="flex w-fit flex-col items-stretch gap-3">
+          <div className="flex flex-col gap-5 md:w-fit md:items-stretch">
+            <SocialLinks className="gap-x-5 md:justify-between md:gap-x-6" />
+            <div className="flex flex-wrap gap-3">
               <MaybeLink
                 link={STORE_LINKS.appStore}
                 onClick={() => track({ event: 'app_store_click', section: 'rodape' })}
