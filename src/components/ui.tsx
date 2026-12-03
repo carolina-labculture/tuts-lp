@@ -20,6 +20,7 @@ export function ButtonPill({
   section,
   href = FORM_ANCHOR,
   size = 'md',
+  arrow = 'always',
   className,
 }: {
   label: string;
@@ -27,6 +28,8 @@ export function ButtonPill({
   section: string;
   href?: string;
   size?: 'sm' | 'md' | 'lg';
+  /** O texto nunca quebra: onde falta espaço, a seta some. 'roomy' esconde a seta em telas < 380px. */
+  arrow?: 'always' | 'never' | 'roomy';
   className?: string;
 }) {
   const sm = size === 'sm';
@@ -35,8 +38,10 @@ export function ButtonPill({
       href={href}
       onClick={() => track({ event: 'cta_click', cta_id: ctaId, section })}
       className={cx(
-        'btn-cta group relative inline-flex items-center justify-center rounded-pill bg-pill-gradient font-bold text-text-primary',
+        'btn-cta group relative inline-flex items-center justify-center whitespace-nowrap rounded-pill bg-pill-gradient font-bold text-text-primary',
         sm ? 'h-11 gap-2 px-5 text-[15px] lg:text-[16px]' : 'h-14 gap-3 pl-8 pr-[7px] text-[17px] lg:h-[62px] lg:pl-9 lg:pr-2 lg:text-[19px]',
+        !sm && arrow === 'never' && '!px-8',
+        !sm && arrow === 'roomy' && 'max-[379px]:pr-8',
         size === 'lg' && 'lg:text-[20px]',
         className,
       )}
@@ -45,7 +50,13 @@ export function ButtonPill({
       {sm ? (
         <img src={arrowRight} alt="" width={20} height={20} className="size-5 transition-transform duration-200 group-hover:translate-x-1" />
       ) : (
-        <span className="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-brand-black lg:size-[46px]">
+        <span
+          className={cx(
+            'flex size-[42px] shrink-0 items-center justify-center rounded-full bg-brand-black lg:size-[46px]',
+            arrow === 'never' && 'hidden',
+            arrow === 'roomy' && 'max-[379px]:hidden',
+          )}
+        >
           <img src={arrowRightWhite} alt="" width={20} height={20} className="size-[18px] transition-transform duration-200 group-hover:translate-x-0.5" />
         </span>
       )}

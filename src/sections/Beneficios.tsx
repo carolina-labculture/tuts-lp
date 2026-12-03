@@ -58,7 +58,7 @@ function Visual({
         className="benefit-box md:absolute md:flex md:items-center md:justify-center"
         style={{ ['--l' as string]: `${box.left}px`, ['--t' as string]: `${box.top}px`, ['--w' as string]: `${box.w}px`, ['--h' as string]: `${box.h}px` }}
       >
-        <div className="benefit-float w-full max-md:mx-auto max-md:max-w-[340px] md:w-auto" style={{ ['--float-delay' as string]: `${-delay}s` }}>
+        <div className="benefit-float w-full max-md:pr-[6px] md:w-auto" style={{ ['--float-delay' as string]: `${-delay}s` }}>
           <div className="benefit-card w-full md:w-[500px]" style={{ ['--rot' as string]: `${rot}deg` }}>
             {children}
           </div>
@@ -85,7 +85,7 @@ function Texto({ n, title, text, cta }: { n: string; title: ReactNode; text: str
 
 function Linha({ children, reverse }: { children: ReactNode; reverse?: boolean }) {
   return (
-    <li className={cx('flex flex-col gap-6 md:gap-10 lg:flex-row lg:items-center lg:gap-24', reverse && 'lg:flex-row-reverse')}>{children}</li>
+    <li className={cx('flex flex-col gap-8 md:gap-10 lg:flex-row lg:items-center lg:gap-24', reverse && 'lg:flex-row-reverse')}>{children}</li>
   );
 }
 
@@ -126,7 +126,7 @@ export function Beneficios() {
           title="Seu espaço merece mais destaque."
           highlight="Veja como o Tuts te ajuda nisso."
         />
-        <ol className="flex flex-col gap-16 lg:gap-24">
+        <ol className="flex flex-col gap-20 lg:gap-24">
           <Linha>
             <Texto
               n="01"

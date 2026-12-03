@@ -146,7 +146,7 @@ export function Header() {
             </ul>
           </nav>
           <div className="mt-auto flex flex-col gap-3 pt-10" onClick={() => setOpen(false)}>
-            <ButtonPill label="Cadastrar meu espaço" ctaId="menu_cadastrar" section="menu" className="w-full" />
+            <ButtonPill label="Cadastrar meu espaço" ctaId="menu_cadastrar" section="menu" arrow="never" className="w-full" />
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -158,7 +158,7 @@ export function Header() {
               Falar no WhatsApp
             </a>
           </div>
-          <SocialLinks className="mt-8 justify-center" />
+          <SocialLinks className="mt-8 flex-wrap justify-center gap-x-6" />
         </div>
       </div>
     </header>

@@ -143,10 +143,10 @@ export function Dores() {
         </ul>
         <a
           href="#o-que-e"
-          className="reveal group inline-flex items-center gap-3 self-center rounded-pill bg-brand-black py-2 pl-5 pr-2 text-[15px] font-semibold leading-[1.2] text-text-inverse lg:gap-5 lg:py-3 lg:pl-9 lg:pr-3 lg:text-[20px]"
+          className="reveal group inline-flex items-center gap-3 self-center whitespace-nowrap rounded-pill bg-brand-black py-2 pl-5 pr-2 text-[15px] font-semibold max-[379px]:min-h-12 max-[379px]:px-5 max-[379px]:text-[14px] leading-[1.2] text-text-inverse lg:gap-5 lg:py-3 lg:pl-9 lg:pr-3 lg:text-[20px]"
         >
           Spoiler: dá pra ser MUITO diferente.
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-yellow-grad to-brand-pink lg:size-[52px]">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-yellow-grad to-brand-pink max-[379px]:hidden lg:size-[52px]">
             <img src={arrowDown} alt="" width={24} height={24} className="bounce-down size-4 lg:size-6" />
           </span>
         </a>

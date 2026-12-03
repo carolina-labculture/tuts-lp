@@ -111,11 +111,11 @@ export function ComoFunciona() {
           </ol>
         </div>
 
-        <div className="reveal flex flex-col items-start gap-6 rounded-[24px] border border-border-dark bg-surface-dark-raised p-6 md:items-center md:text-center lg:flex-row lg:gap-8 lg:rounded-pill lg:py-4 lg:pl-10 lg:pr-4 lg:text-left">
+        <div className="reveal flex flex-col items-center gap-6 rounded-[24px] border border-border-dark bg-surface-dark-raised px-5 py-6 text-center md:p-6 lg:flex-row lg:gap-8 lg:rounded-pill lg:py-4 lg:pl-10 lg:pr-4 lg:text-left">
           <p className="text-[17px] leading-[1.55] text-text-inverse">
             E depois? Você edita o perfil quando quiser e conta com nosso time pelo WhatsApp.
           </p>
-          <ButtonPill label="Cadastrar meu espaço" ctaId="como_cadastrar" section="como_funciona" className="shrink-0" />
+          <ButtonPill label="Cadastrar meu espaço" ctaId="como_cadastrar" section="como_funciona" arrow="roomy" className="shrink-0" />
         </div>
       </div>
     </section>
