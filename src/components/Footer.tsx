@@ -20,7 +20,7 @@ export function Footer() {
           </div>
           <div className="flex flex-col gap-5 md:items-end">
             <SocialLinks className="gap-x-5 md:gap-x-8" />
-            <div className="flex flex-wrap gap-3">
+            <div className="flex w-fit flex-col items-stretch gap-3">
               <MaybeLink
                 link={STORE_LINKS.appStore}
                 onClick={() => track({ event: 'app_store_click', section: 'rodape' })}
