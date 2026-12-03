@@ -168,7 +168,7 @@ export function LeadForm({ title }: { title?: string } = {}) {
   };
 
   const focusFirstError = (errs: Partial<Record<LeadFieldName, string>>) => {
-    const order: LeadFieldName[] = ['estabelecimento', 'nome', 'whatsapp', 'cidade', 'tipo', 'tipoOutro', 'aceite'];
+    const order: LeadFieldName[] = ['estabelecimento', 'tipo', 'tipoOutro', 'nome', 'whatsapp', 'cidade', 'aceite'];
     const first = order.find((k) => errs[k]);
     if (first) document.getElementById(ids[first])?.focus();
   };
@@ -328,6 +328,41 @@ export function LeadForm({ title }: { title?: string } = {}) {
             className={cx(inputBase, border('estabelecimento'))}
           />
         </Field>
+        <Field id={ids.tipo} label="Tipo de estabelecimento" error={errors.tipo} className="md:col-span-2">
+          <Combobox
+            id={ids.tipo}
+            name="tipo"
+            placeholder="Digite ou escolha: bar, pizzaria, cafeteria…"
+            options={OPTIONS.tipos}
+            value={values.tipo}
+            onChange={(v) => {
+              set('tipo', v);
+              if (v !== OUTROS_TIPO) set('tipoOutro', '');
+            }}
+            invalid={!!errors.tipo}
+            describedBy={describedBy('tipo')}
+            borderClass={border('tipo')}
+          />
+        </Field>
+        {values.tipo === OUTROS_TIPO && (
+          <Field id={ids.tipoOutro} label="Qual é o tipo?" error={errors.tipoOutro} className="md:col-span-2">
+            <input
+              id={ids.tipoOutro}
+              name="tipoOutro"
+              type="text"
+              maxLength={60}
+              required
+              autoFocus
+              placeholder="Ex.: Bistrô, adega, empório…"
+              value={values.tipoOutro}
+              onChange={(e) => set('tipoOutro', e.target.value)}
+              onBlur={() => blurValidate('tipoOutro')}
+              aria-invalid={!!errors.tipoOutro}
+              aria-describedby={describedBy('tipoOutro')}
+              className={cx(inputBase, border('tipoOutro'))}
+            />
+          </Field>
+        )}
         <Field id={ids.nome} label="Nome do responsável" error={errors.nome} className="md:col-span-2">
           <input
             id={ids.nome}
@@ -382,41 +417,6 @@ export function LeadForm({ title }: { title?: string } = {}) {
             className={cx(inputBase, border('cidade'))}
           />
         </Field>
-        <Field id={ids.tipo} label="Tipo de estabelecimento" error={errors.tipo} className="md:col-span-2">
-          <Combobox
-            id={ids.tipo}
-            name="tipo"
-            placeholder="Digite ou escolha: bar, pizzaria, cafeteria…"
-            options={OPTIONS.tipos}
-            value={values.tipo}
-            onChange={(v) => {
-              set('tipo', v);
-              if (v !== OUTROS_TIPO) set('tipoOutro', '');
-            }}
-            invalid={!!errors.tipo}
-            describedBy={describedBy('tipo')}
-            borderClass={border('tipo')}
-          />
-        </Field>
-        {values.tipo === OUTROS_TIPO && (
-          <Field id={ids.tipoOutro} label="Qual é o tipo?" error={errors.tipoOutro} className="md:col-span-2">
-            <input
-              id={ids.tipoOutro}
-              name="tipoOutro"
-              type="text"
-              maxLength={60}
-              required
-              autoFocus
-              placeholder="Ex.: Bistrô, adega, empório…"
-              value={values.tipoOutro}
-              onChange={(e) => set('tipoOutro', e.target.value)}
-              onBlur={() => blurValidate('tipoOutro')}
-              aria-invalid={!!errors.tipoOutro}
-              aria-describedby={describedBy('tipoOutro')}
-              className={cx(inputBase, border('tipoOutro'))}
-            />
-          </Field>
-        )}
         {/* Honeypot: invisível para pessoas, fora da ordem de foco e ignorado por leitores de tela. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label htmlFor={`${uid}-website`}>Não preencha este campo</label>

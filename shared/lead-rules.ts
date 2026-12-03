@@ -94,11 +94,11 @@ export function validateFields(
 ): LeadFieldName[] {
   const bad: LeadFieldName[] = [];
   if (!fieldValid.estabelecimento(v.estabelecimento)) bad.push('estabelecimento');
+  if (!opts.tipos.includes(v.tipo)) bad.push('tipo');
+  else if (v.tipo === OUTROS_TIPO && !fieldValid.tipoOutro(v.tipoOutro)) bad.push('tipoOutro');
   if (!fieldValid.nome(v.nome)) bad.push('nome');
   if (!fieldValid.whatsapp(v.whatsapp)) bad.push('whatsapp');
   if (!fieldValid.cidade(v.cidade)) bad.push('cidade');
-  if (!opts.tipos.includes(v.tipo)) bad.push('tipo');
-  else if (v.tipo === OUTROS_TIPO && !fieldValid.tipoOutro(v.tipoOutro)) bad.push('tipoOutro');
   if (v.aceite !== true) bad.push('aceite');
   return bad;
 }

@@ -10,18 +10,18 @@
 export const OUTROS = 'Outros';
 
 const TIPOS_BASE = [
-  'Bar/lanchonete',
+  'Bar / Lanchonete',
   'Pub',
   'Restaurante',
-  'Balada/casa noturna',
+  'Balada / Casa noturna',
   'Cafeteria',
   'Hamburgueria',
   'Pizzaria',
   'Pastelaria',
   'Doceria',
-  'Sorveteria/açaiteria',
+  'Sorveteria / Açaiteria',
   'Padaria',
-  'Churrascaria/espetaria',
+  'Churrascaria / Espetaria',
   'Food truck',
 ];
 

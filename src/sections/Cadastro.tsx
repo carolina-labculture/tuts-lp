@@ -30,7 +30,7 @@ export function Cadastro() {
             ))}
           </ul>
           <p className="w-full rounded-pill border-2 border-brand-black bg-surface-base px-[18px] py-[10px] text-center text-[14px] font-semibold leading-[1.2] text-text-primary shadow-solid-3 md:w-auto">
-            <span aria-hidden="true">📍 </span>Começando por Sorocaba
+            <span aria-hidden="true">📍 </span>Começando por Sorocaba (SP)
           </p>
         </div>
         <div className="reveal w-full rounded-[24px] border-2 border-brand-black bg-surface-white px-5 py-6 shadow-solid-8 md:mx-auto md:max-w-[560px] md:p-9 lg:mx-0 lg:w-[560px] lg:shrink-0 lg:rounded-card">

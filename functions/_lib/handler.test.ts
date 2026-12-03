@@ -13,7 +13,7 @@ const valid = () => ({
     nome: 'Maria Exemplo',
     whatsapp: '(15) 99999-1234',
     cidade: 'Sorocaba',
-    tipo: 'Bar/lanchonete',
+    tipo: 'Bar / Lanchonete',
     estabelecimento: 'Bar Fictício',
     aceite: true,
   },
