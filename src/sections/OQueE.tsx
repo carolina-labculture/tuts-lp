@@ -152,14 +152,14 @@ function RoleCard() {
   return (
     // Ilustração de uma tela do app: moldura com barra preta e logo, levemente inclinada e flutuando
     // sobre a forma rosa. Os cards de baixo continuam retos e estáticos, como informação.
-    <div className="reveal role-ilustra relative lg:w-[452px] lg:shrink-0">
+    <div className="reveal role-ilustra relative max-lg:mx-auto max-lg:my-4 max-md:w-[88%] md:max-lg:w-[540px] lg:w-[452px] lg:shrink-0">
       <img
         src={formaRosa}
         alt=""
         width={260}
         height={260}
         loading="lazy"
-        className="role-forma pointer-events-none absolute -right-6 -top-10 hidden size-[220px] max-w-none md:block lg:-right-8 lg:-top-10 lg:size-[210px]"
+        className="role-forma pointer-events-none absolute -right-4 -top-9 size-[150px] max-w-none md:-right-6 md:-top-10 md:size-[220px] lg:-right-8 lg:-top-10 lg:size-[210px]"
       />
       <div className="role-float relative">
         <div ref={ref} className="role-tela relative overflow-clip rounded-[24px] border-2 border-brand-black bg-surface-white shadow-solid-6 lg:rounded-[28px]">
@@ -170,12 +170,12 @@ function RoleCard() {
               Filtros de mood
             </span>
           </div>
-          <div className="flex flex-col gap-3 p-4 md:p-6">
-      <h3 className="text-balance text-[20px] font-bold leading-[1.25] tracking-[-0.5px] md:text-[22px] lg:text-[19px]">Qual é o seu rolê?</h3>
-      <p className="text-[14px] leading-[1.55] text-text-secondary md:text-[15px] lg:text-[14px]">
+          <div className="flex flex-col gap-2.5 p-4 md:gap-3 md:p-6">
+      <h3 className="text-balance text-[17px] font-bold leading-[1.25] tracking-[-0.5px] md:text-[22px] lg:text-[19px]">Qual é o seu rolê?</h3>
+      <p className="text-[13px] leading-[1.5] text-text-secondary md:text-[15px] lg:text-[14px]">
         Uma das funcionalidades que as pessoas mais amam no app é poder personalizar suas experiências.
       </p>
-      <ul className="flex flex-wrap items-center gap-1.5 md:gap-2" aria-label="Exemplos de filtros de mood no app">
+      <ul className="flex flex-wrap items-center gap-x-1.5 gap-y-2 md:gap-2" aria-label="Exemplos de filtros de mood no app">
         {CHIPS.map((c, i) => {
           const on = selected.has(i);
           return (
@@ -185,14 +185,14 @@ function RoleCard() {
                   chipRefs.current[i] = el;
                 }}
                 className={cx(
-                  'flex h-9 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 px-2.5 text-[13px] md:h-10 md:px-3 md:text-[14px] font-semibold leading-[1.2] transition-[background-color,border-color,color,box-shadow,transform] duration-500 ease-out lg:h-9 lg:gap-1.5 lg:px-3 lg:text-[14.5px]',
+                  'flex h-8 items-center gap-1 whitespace-nowrap rounded-pill border-2 px-2 text-[12px] md:h-10 md:gap-1.5 md:px-3 md:text-[14px] font-semibold leading-[1.2] transition-[background-color,border-color,color,box-shadow,transform] duration-500 ease-out lg:h-9 lg:gap-1.5 lg:px-3 lg:text-[14.5px]',
                   on
                     ? 'border-brand-pink bg-tag-bg text-pink-text shadow-solid-pink-3'
                     : 'border-brand-black bg-surface-white text-text-primary shadow-solid-3',
                   pulse === i && 'motion-safe:animate-[chip-press_0.55s_ease-out]',
                 )}
               >
-                <span aria-hidden="true" className="text-[13px] md:text-[14px] lg:text-[15px]">
+                <span aria-hidden="true" className="text-[12px] md:text-[14px] lg:text-[15px]">
                   {c.emoji}
                 </span>
                 {c.label}
@@ -200,7 +200,7 @@ function RoleCard() {
             </li>
           );
         })}
-        <li className="text-[13px] font-semibold leading-[1.2] text-brand-pink md:text-[14px] lg:text-[14.5px]">+ 44 filtros</li>
+        <li className="text-[12px] font-semibold leading-[1.2] text-brand-pink md:text-[14px] lg:text-[14.5px]">+ 44 filtros</li>
       </ul>
       {!reduced && !userTouched && (
         <span

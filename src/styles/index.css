@@ -388,6 +388,7 @@
 }
 
 /* "Qual é o seu rolê?" como ilustração: tela inclinada, flutuando sobre a forma rosa. */
+.role-tela { transform: rotate(-3deg); }
 @media (min-width: 1200px) {
   .role-tela { transform: rotate(-2deg); }
 }
