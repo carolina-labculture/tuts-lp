@@ -20,17 +20,24 @@ export function Depoimentos() {
           {TESTIMONIALS.map((t, i) => (
             <li
               key={i}
-              className="reveal reveal-fade-mobile card-solid w-[290px] shrink-0 snap-start p-4 md:w-auto md:p-6 lg:min-h-[276px] lg:p-7"
-              style={{ ['--reveal-delay' as string]: `${(i % 3) * 100}ms` }}
+              className="reveal reveal-fade-mobile depo w-[290px] shrink-0 snap-start md:w-auto"
+              style={{
+                ['--reveal-delay' as string]: `${(i % 3) * 140 + Math.floor(i / 3) * 90}ms`,
+                // cada card entra girando para um lado e flutua no seu próprio ritmo
+                ['--r' as string]: `${[-3, 2.5, -2, 3, -2.5, 2][i % 6]}deg`,
+                ['--fd' as string]: `${-(i * 1.3).toFixed(1)}s`,
+              }}
             >
-              <figure className="flex flex-col gap-2">
-                <span aria-hidden="true" className="text-[48px] font-extrabold leading-[1.08] tracking-[-1.5px] text-brand-pink">
+              <div className="depo-float h-full">
+              <figure className="card-solid flex h-full flex-col gap-2 p-4 md:p-6 lg:min-h-[276px] lg:p-7">
+                <span aria-hidden="true" className="depo-aspas inline-block origin-bottom-left text-[48px] font-extrabold leading-[1.08] tracking-[-1.5px] text-brand-pink">
                   “
                 </span>
                 <blockquote className="text-[15px] leading-[1.55] text-text-primary md:text-[17px]">
                   <p>{t}</p>
                 </blockquote>
               </figure>
+              </div>
             </li>
           ))}
         </ul>

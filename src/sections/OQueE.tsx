@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import iconFiltros from '../assets/icons/icon-filtros.svg';
-import iconCalendario from '../assets/icons/icon-calendario.svg';
+import iconAlvo from '../assets/icons/icon-alvo.svg';
 import iconPorcento from '../assets/icons/icon-porcento.svg';
 import { SectionHeading } from '../components/SectionHeading';
 import { ButtonPill, cx } from '../components/ui';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import logoTuts from '../assets/img/logo-tuts-240.webp';
+import formaRosa from '../assets/icons/forma-rosa-260.svg';
 
 const CHIPS: Array<{ emoji: string; label: string; alvo: boolean }> = [
   { emoji: '🎠', label: 'Com crianças', alvo: false },
@@ -25,9 +27,10 @@ function RoleCard() {
   // No HTML pré-renderizado (sem JS) o card já mostra o estado final.
   const [selected, setSelected] = useState<Set<number>>(FINAL);
   const [pulse, setPulse] = useState<number | null>(null);
-  const [userTouched, setUserTouched] = useState(false);
+  // Os chips são ilustração (não clicáveis): o efeito é só o da rolagem.
+  const userTouched = false;
   // Cursorzinho que "clica" em cada chip rosa no momento em que ele é marcado pela rolagem.
-  const chipRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const chipRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const [count, setCount] = useState<number | null>(null);
   const [cursor, setCursor] = useState<{ x: number; y: number; on: boolean; click: number }>({ x: 0, y: 0, on: false, click: 0 });
 
@@ -109,34 +112,41 @@ function RoleCard() {
     return () => window.clearTimeout(t);
   }, [pulse]);
 
-  const toggle = (i: number) => {
-    setUserTouched(true);
-    setSelected((prev) => {
-      const next = new Set(prev);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
-  };
-
   return (
-    <div ref={ref} className="reveal card-solid relative flex flex-col gap-3 overflow-clip p-4 md:p-6 lg:w-[516px] lg:shrink-0 lg:p-6">
+    // Ilustração de uma tela do app: moldura com barra preta e logo, levemente inclinada e flutuando
+    // sobre a forma rosa. Os cards de baixo continuam retos e estáticos, como informação.
+    <div className="reveal role-ilustra relative lg:w-[516px] lg:shrink-0">
+      <img
+        src={formaRosa}
+        alt=""
+        width={260}
+        height={260}
+        loading="lazy"
+        className="role-forma pointer-events-none absolute -right-6 -top-10 hidden size-[220px] max-w-none md:block lg:-right-10 lg:-top-12 lg:size-[260px]"
+      />
+      <div className="role-float relative">
+        <div ref={ref} className="role-tela relative overflow-clip rounded-[24px] border-2 border-brand-black bg-surface-white shadow-solid-6 lg:rounded-[28px]">
+          <div className="flex items-center justify-between bg-brand-black px-4 py-2.5 md:px-6" aria-hidden="true">
+            <img src={logoTuts} alt="" width={240} height={91} className="h-[18px] w-auto" />
+            <span className="flex items-center gap-1.5 rounded-pill bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/70">
+              <span className="size-1.5 rounded-full bg-brand-yellow" />
+              Filtros de mood
+            </span>
+          </div>
+          <div className="flex flex-col gap-3 p-4 md:p-6">
       <h3 className="text-balance text-[20px] font-bold leading-[1.25] tracking-[-0.5px] md:text-[22px] lg:text-[21px]">Qual é o seu rolê?</h3>
       <p className="text-[14px] leading-[1.55] text-text-secondary md:text-[15px]">
         Uma das funcionalidades que as pessoas mais amam no app é poder personalizar suas experiências.
       </p>
-      <ul className="flex flex-wrap items-center gap-1.5 md:gap-2" aria-label="Exemplos de filtros de mood">
+      <ul className="flex flex-wrap items-center gap-1.5 md:gap-2" aria-label="Exemplos de filtros de mood no app">
         {CHIPS.map((c, i) => {
           const on = selected.has(i);
           return (
             <li key={c.label}>
-              <button
-                type="button"
+              <span
                 ref={(el) => {
                   chipRefs.current[i] = el;
                 }}
-                aria-pressed={on}
-                onClick={() => toggle(i)}
                 className={cx(
                   'flex h-9 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 px-2.5 text-[13px] md:h-10 md:px-3 md:text-[14px] font-semibold leading-[1.2] transition-[background-color,border-color,color,box-shadow,transform] duration-500 ease-out lg:h-10 lg:gap-1.5 lg:px-3.5 lg:text-[16px]',
                   on
@@ -149,7 +159,7 @@ function RoleCard() {
                   {c.emoji}
                 </span>
                 {c.label}
-              </button>
+              </span>
             </li>
           );
         })}
@@ -175,6 +185,9 @@ function RoleCard() {
           </span>
         </span>
       )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -186,7 +199,7 @@ const RESPOSTAS = [
     text: 'Mais de 50 características pra pessoa encontrar exatamente o que você oferece.',
   },
   {
-    icon: iconCalendario,
+    icon: iconAlvo,
     title: 'Seu espaço, sem brigar com o algoritmo',
     // Texto do mobile ("a te encontrar"), aprovado para todas as larguras.
     text: 'Perfil completo, eventos e promoções. Os filtros ajudam o cliente certo a te encontrar, no momento em que ele mais deseja o que você oferece.',

@@ -1,6 +1,5 @@
 import iconSearch from '../assets/icons/icon-search.svg';
 import arrowDown from '../assets/icons/icon-arrow-down.svg';
-import seta1 from '../assets/icons/seta-1.svg';
 import seta2 from '../assets/icons/seta-2.svg';
 import seta3 from '../assets/icons/seta-3.svg';
 import { SectionHeading } from '../components/SectionHeading';
@@ -48,9 +47,10 @@ function Card({
 
 function Seta({ src, w, h, box, rot, flip, className }: { src: string; w: number; h: number; box: string; rot: number; flip?: boolean; className: string }) {
   return (
-    <div aria-hidden="true" className={cx('pointer-events-none absolute flex origin-bottom scale-[0.7] items-center justify-center md:scale-75 lg:scale-100', box, className)}>
+    <div aria-hidden="true" data-reveal className={cx('seta-wrap pointer-events-none absolute flex origin-bottom scale-[0.7] items-center justify-center md:scale-75 lg:scale-100', box, className)}>
       <div className="flex-none" style={{ transform: `rotate(${rot}deg)${flip ? " scaleY(-1)" : ""}` }}>
-        <img src={src} alt="" width={w} height={h} className="draw-x block" style={{ width: w, height: h }} />
+        {/* A caixa da seta é observada sozinha (data-reveal): o traço se refaz toda vez que ela volta à tela. */}
+        <img src={src} alt="" width={w} height={h} className="draw-seta block" style={{ width: w, height: h }} />
       </div>
     </div>
   );
@@ -75,7 +75,7 @@ export function Dores() {
             text="Música ao vivo, área externa, eventos, espaço kids: nas plataformas tradicionais, quase nunca dá para filtrar por isso."
             illus={
               <div className="flex flex-col gap-[10px]" aria-hidden="true">
-                <div className="flex items-center gap-2 rounded-pill border border-border-default bg-surface-white px-[14px] py-[10px]">
+                <div className="mr-14 flex items-center gap-2 rounded-pill border border-border-default bg-surface-white px-[14px] py-[10px] lg:mr-16">
                   <img src={iconSearch} alt="" width={16} height={16} className="size-4" />
                   <span className="text-[14px] font-semibold leading-[1.2] text-text-secondary">Pesquisar restaurante</span>
                 </div>
@@ -89,7 +89,7 @@ export function Dores() {
                     </span>
                   ))}
                 </div>
-                <Seta src={seta1} w={120} h={60} rot={136.86} flip box="left-[calc(50%+27px)] top-[-62.72px] h-[125.837px] w-[128.588px] -translate-x-1/2 max-md:top-[-76px] md:max-lg:top-[-44px]" className="" />
+                <Seta src={seta3} w={152.534} h={76.267} rot={53.61} box="left-[calc(50%+116.59px)] top-[-58px] h-[168.038px] w-[151.889px] -translate-x-1/2 max-lg:left-[calc(100%-62px)] max-lg:top-[-88px] md:max-lg:top-[-60px]" className="" />
               </div>
             }
           />

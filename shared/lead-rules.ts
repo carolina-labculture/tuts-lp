@@ -28,13 +28,24 @@ export const NOME_RE = /^[\p{L}][\p{L}\p{M}' .-]*$/u;
 export const TEXTO_SEGURO_RE = /^[^\p{Cc}<>]*$/u;
 export const normalizeText = (v: string) => v.normalize('NFC').replace(/\s+/g, ' ').trim();
 
-export const LIMITS = { nome: [2, 80], estabelecimento: [2, 100], whatsappRaw: 20 } as const;
+export const LIMITS = { nome: [2, 80], estabelecimento: [2, 100], cidade: [2, 60], tipoOutro: [2, 60], whatsappRaw: 20 } as const;
+
+export const OUTROS_TIPO = 'Outros';
 
 export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'] as const;
 export const UTM_VALUE_RE = /^[\p{L}\p{N} _.\-+:|/%]{1,100}$/u;
 
-export type LeadFieldName = 'nome' | 'whatsapp' | 'cidade' | 'tipo' | 'estabelecimento' | 'aceite';
-export type LeadFields = { nome: string; whatsapp: string; cidade: string; tipo: string; estabelecimento: string; aceite: boolean };
+export type LeadFieldName = 'nome' | 'whatsapp' | 'cidade' | 'tipo' | 'tipoOutro' | 'estabelecimento' | 'aceite';
+export type LeadFields = {
+  nome: string;
+  whatsapp: string;
+  cidade: string;
+  tipo: string;
+  /** Texto livre, só quando tipo = "Outros". */
+  tipoOutro: string;
+  estabelecimento: string;
+  aceite: boolean;
+};
 
 /** Respostas da função (sem detalhes internos). */
 export type LeadStatus = 'success' | 'duplicate' | 'invalid' | 'bot_check' | 'rate_limited' | 'unavailable';
@@ -49,8 +60,9 @@ export interface LeadResponse {
 export const FIELD_MESSAGES: Record<LeadFieldName, string> = {
   nome: 'Informe seu nome (só letras, de 2 a 80 caracteres).',
   whatsapp: 'Informe um WhatsApp válido com DDD, por exemplo (15) 99999-9999.',
-  cidade: 'Selecione a cidade.',
-  tipo: 'Selecione o tipo de estabelecimento.',
+  cidade: 'Informe sua cidade (de 2 a 60 caracteres).',
+  tipo: 'Escolha um tipo da lista. Se não achar o seu, escolha "Outros".',
+  tipoOutro: 'Conte qual é o tipo do seu estabelecimento (de 2 a 60 caracteres).',
   estabelecimento: 'Informe o nome do estabelecimento (de 2 a 100 caracteres).',
   aceite: 'Para continuar, marque que concorda com a Política de Privacidade.',
 };
@@ -65,19 +77,28 @@ export const fieldValid = {
     const n = normalizeText(v);
     return n.length >= LIMITS.estabelecimento[0] && n.length <= LIMITS.estabelecimento[1] && TEXTO_SEGURO_RE.test(n);
   },
+  cidade: (v: string) => {
+    const n = normalizeText(v);
+    return n.length >= LIMITS.cidade[0] && n.length <= LIMITS.cidade[1] && NOME_RE.test(n);
+  },
+  tipoOutro: (v: string) => {
+    const n = normalizeText(v);
+    return n.length >= LIMITS.tipoOutro[0] && n.length <= LIMITS.tipoOutro[1] && TEXTO_SEGURO_RE.test(n);
+  },
 };
 
 /** Validação do navegador: devolve os campos inválidos. */
 export function validateFields(
   v: LeadFields,
-  opts: { cidades: readonly string[]; tipos: readonly string[] },
+  opts: { tipos: readonly string[] },
 ): LeadFieldName[] {
   const bad: LeadFieldName[] = [];
+  if (!fieldValid.estabelecimento(v.estabelecimento)) bad.push('estabelecimento');
   if (!fieldValid.nome(v.nome)) bad.push('nome');
   if (!fieldValid.whatsapp(v.whatsapp)) bad.push('whatsapp');
-  if (!opts.cidades.includes(v.cidade)) bad.push('cidade');
+  if (!fieldValid.cidade(v.cidade)) bad.push('cidade');
   if (!opts.tipos.includes(v.tipo)) bad.push('tipo');
-  if (!fieldValid.estabelecimento(v.estabelecimento)) bad.push('estabelecimento');
+  else if (v.tipo === OUTROS_TIPO && !fieldValid.tipoOutro(v.tipoOutro)) bad.push('tipoOutro');
   if (v.aceite !== true) bad.push('aceite');
   return bad;
 }

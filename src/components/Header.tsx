@@ -67,7 +67,7 @@ export function Header() {
       <a href="#conteudo" className="sr-only-focusable absolute left-4 top-2 z-50 rounded bg-brand-yellow px-3 py-2 font-semibold text-text-primary">
         Pular para o conteúdo
       </a>
-      <div className="mx-auto flex h-[76px] max-w-page items-center justify-between px-5 md:h-[88px] md:px-12 lg:px-24">
+      <div className="mx-auto flex h-[76px] max-w-page items-center justify-between px-5 md:h-[88px] md:px-12 lg:h-[72px] lg:px-24">
         <a href="#topo" aria-label="Tuts, voltar ao início" className="shrink-0">
           <img src={logo} alt="Tuts" width={240} height={91} className="h-[29px] w-[76px] md:h-9 md:w-[94.5px]" />
         </a>
@@ -85,7 +85,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <ButtonPill label="Cadastrar" ctaId="header_cadastrar" section="header" className="hidden md:inline-flex" />
+        <ButtonPill label="Cadastrar" ctaId="header_cadastrar" section="header" size="sm" className="hidden md:inline-flex" />
         <button
           ref={openBtn}
           type="button"

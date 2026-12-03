@@ -37,7 +37,7 @@ export const LEGAL_LINKS = {
   termos: { label: 'Termos de uso', url: null } as ExternalLink,
 };
 
-export const LAB_CULTURE = { label: 'Lab Culture', url: null } as ExternalLink;
+export const LAB_CULTURE = { label: 'Lab Culture', url: 'https://labculture.com.br' } as ExternalLink;
 
 export const NAV = [
   { label: 'Como funciona', href: '#como-funciona' },

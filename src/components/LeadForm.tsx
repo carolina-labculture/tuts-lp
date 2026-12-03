@@ -5,7 +5,9 @@ import iconCheck from '../assets/icons/icon-check.svg';
 import { getFormOptions } from '../../shared/form-options';
 import {
   FIELD_MESSAGES,
+  OUTROS_TIPO,
   validateFields,
+  type LeadFields,
   type LeadFieldName,
   type LeadResponse,
   type LeadStatus,
@@ -35,8 +37,8 @@ async function demoFetch(body: string): Promise<Response> {
   return json('success', 200);
 }
 
-type Values = { nome: string; whatsapp: string; cidade: string; tipo: string; estabelecimento: string; aceite: boolean };
-const EMPTY: Values = { nome: '', whatsapp: '', cidade: '', tipo: '', estabelecimento: '', aceite: false };
+type Values = LeadFields;
+const EMPTY: Values = { nome: '', whatsapp: '', cidade: '', tipo: '', tipoOutro: '', estabelecimento: '', aceite: false };
 type Phase = 'idle' | 'submitting' | 'success';
 type SubmitError = Exclude<LeadStatus, 'success'> | 'network' | 'timeout';
 
@@ -86,7 +88,7 @@ function Field({
 }
 
 const inputBase =
-  'h-12 w-full rounded-pill border-[1.5px] bg-surface-white px-4 text-[17px] leading-[1.55] text-text-primary placeholder:text-text-secondary transition-[border-color,box-shadow] focus:outline-none focus-visible:outline-none focus:shadow-[0_0_0_3px_rgba(230,58,166,0.35)] disabled:cursor-not-allowed disabled:opacity-60';
+  'h-12 w-full rounded-pill border-[1.5px] bg-surface-white px-4 text-[17px] leading-[1.55] text-text-primary placeholder:text-[#A8A8A8] transition-[border-color,box-shadow] focus:outline-none focus-visible:outline-none focus:shadow-[0_0_0_3px_rgba(230,58,166,0.35)] disabled:cursor-not-allowed disabled:opacity-60';
 
 export function LeadForm({ title }: { title?: string } = {}) {
   const uid = useId();
@@ -95,6 +97,7 @@ export function LeadForm({ title }: { title?: string } = {}) {
     whatsapp: `${uid}-whatsapp`,
     cidade: `${uid}-cidade`,
     tipo: `${uid}-tipo`,
+    tipoOutro: `${uid}-tipo-outro`,
     estabelecimento: `${uid}-estab`,
     aceite: `${uid}-aceite`,
   };
@@ -165,7 +168,7 @@ export function LeadForm({ title }: { title?: string } = {}) {
   };
 
   const focusFirstError = (errs: Partial<Record<LeadFieldName, string>>) => {
-    const order: LeadFieldName[] = ['nome', 'whatsapp', 'cidade', 'tipo', 'estabelecimento', 'aceite'];
+    const order: LeadFieldName[] = ['estabelecimento', 'nome', 'whatsapp', 'cidade', 'tipo', 'tipoOutro', 'aceite'];
     const first = order.find((k) => errs[k]);
     if (first) document.getElementById(ids[first])?.focus();
   };
@@ -308,6 +311,23 @@ export function LeadForm({ title }: { title?: string } = {}) {
     >
       <fieldset disabled={submitting} className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
         <legend className="sr-only">Dados para pré-cadastro</legend>
+        <Field id={ids.estabelecimento} label="Nome do estabelecimento" error={errors.estabelecimento} className="md:col-span-2">
+          <input
+            id={ids.estabelecimento}
+            name="estabelecimento"
+            type="text"
+            autoComplete="organization"
+            maxLength={100}
+            required
+            placeholder="Ex.: Bar do Centro"
+            value={values.estabelecimento}
+            onChange={(e) => set('estabelecimento', e.target.value)}
+            onBlur={() => blurValidate('estabelecimento')}
+            aria-invalid={!!errors.estabelecimento}
+            aria-describedby={describedBy('estabelecimento')}
+            className={cx(inputBase, border('estabelecimento'))}
+          />
+        </Field>
         <Field id={ids.nome} label="Nome do responsável" error={errors.nome} className="md:col-span-2">
           <input
             id={ids.nome}
@@ -345,54 +365,64 @@ export function LeadForm({ title }: { title?: string } = {}) {
           />
         </Field>
         <Field id={ids.cidade} label="Cidade" error={errors.cidade}>
-          <Select
+          <input
             id={ids.cidade}
             name="cidade"
-            placeholder="Selecione"
-            options={OPTIONS.cidades}
+            type="text"
+            autoComplete="address-level2"
+            autoCapitalize="words"
+            maxLength={60}
+            required
+            placeholder="Ex.: Sorocaba"
             value={values.cidade}
-            onChange={(v) => set('cidade', v)}
-            invalid={!!errors.cidade}
-            describedBy={describedBy('cidade')}
-            borderClass={border('cidade')}
+            onChange={(e) => set('cidade', e.target.value)}
+            onBlur={() => blurValidate('cidade')}
+            aria-invalid={!!errors.cidade}
+            aria-describedby={describedBy('cidade')}
+            className={cx(inputBase, border('cidade'))}
           />
         </Field>
-        <Field id={ids.tipo} label="Tipo de estabelecimento" error={errors.tipo} className="order-1 md:order-none md:col-span-2">
-          <Select
+        <Field id={ids.tipo} label="Tipo de estabelecimento" error={errors.tipo} className="md:col-span-2">
+          <Combobox
             id={ids.tipo}
             name="tipo"
-            placeholder="Bar, restaurante, café…"
+            placeholder="Digite ou escolha: bar, pizzaria, cafeteria…"
             options={OPTIONS.tipos}
             value={values.tipo}
-            onChange={(v) => set('tipo', v)}
+            onChange={(v) => {
+              set('tipo', v);
+              if (v !== OUTROS_TIPO) set('tipoOutro', '');
+            }}
             invalid={!!errors.tipo}
             describedBy={describedBy('tipo')}
             borderClass={border('tipo')}
           />
         </Field>
-        <Field id={ids.estabelecimento} label="Nome do estabelecimento" error={errors.estabelecimento} className="md:col-span-2">
-          <input
-            id={ids.estabelecimento}
-            name="estabelecimento"
-            type="text"
-            autoComplete="organization"
-            maxLength={100}
-            required
-            placeholder="Ex.: Bar do Centro"
-            value={values.estabelecimento}
-            onChange={(e) => set('estabelecimento', e.target.value)}
-            onBlur={() => blurValidate('estabelecimento')}
-            aria-invalid={!!errors.estabelecimento}
-            aria-describedby={describedBy('estabelecimento')}
-            className={cx(inputBase, border('estabelecimento'))}
-          />
-        </Field>
+        {values.tipo === OUTROS_TIPO && (
+          <Field id={ids.tipoOutro} label="Qual é o tipo?" error={errors.tipoOutro} className="md:col-span-2">
+            <input
+              id={ids.tipoOutro}
+              name="tipoOutro"
+              type="text"
+              maxLength={60}
+              required
+              autoFocus
+              placeholder="Ex.: Bistrô, adega, empório…"
+              value={values.tipoOutro}
+              onChange={(e) => set('tipoOutro', e.target.value)}
+              onBlur={() => blurValidate('tipoOutro')}
+              aria-invalid={!!errors.tipoOutro}
+              aria-describedby={describedBy('tipoOutro')}
+              className={cx(inputBase, border('tipoOutro'))}
+            />
+          </Field>
+        )}
         {/* Honeypot: invisível para pessoas, fora da ordem de foco e ignorado por leitores de tela. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label htmlFor={`${uid}-website`}>Não preencha este campo</label>
           <input id={`${uid}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
         </div>
-        <div className="order-2 flex flex-col gap-2 md:order-none md:col-span-2">
+        <div className="flex flex-col gap-2 md:col-span-2">
           <div className="flex items-start gap-3">
             <input
               id={ids.aceite}
@@ -444,7 +474,7 @@ export function LeadForm({ title }: { title?: string } = {}) {
       <button
         type="submit"
         disabled={submitting}
-        className="group inline-flex h-12 w-full items-center justify-center gap-[10px] rounded-pill bg-pill-gradient text-[18px] font-bold text-text-primary transition-[transform,box-shadow,opacity] duration-200 hover:-translate-y-0.5 hover:shadow-solid-3 active:translate-y-0 active:shadow-none disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0 disabled:hover:shadow-none lg:h-[52px]"
+        className="btn-cta group relative isolate inline-flex h-14 w-full items-center justify-center gap-[10px] overflow-hidden rounded-pill border-2 border-brand-black bg-pill-gradient text-[18px] font-extrabold text-text-primary disabled:cursor-wait disabled:opacity-80 lg:h-[60px]"
       >
         {submitting ? (
           <>
@@ -463,7 +493,7 @@ export function LeadForm({ title }: { title?: string } = {}) {
       </p>
       {USE_MOCKS && (
         <p className="rounded-lg bg-surface-muted px-3 py-2 text-center text-[12px] text-text-secondary">
-          Ambiente de teste: listas e envio simulados. Nenhum dado é enviado à Tuts.
+          Ambiente de teste: envio simulado. Nenhum dado é enviado à Tuts.
           {DEMO && ' Para ver os estados de erro, use "Teste duplicado" ou "Teste falha" no nome do estabelecimento.'}
         </p>
       )}
@@ -472,7 +502,18 @@ export function LeadForm({ title }: { title?: string } = {}) {
   );
 }
 
-function Select({
+const norm = (t: string) =>
+  t
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+/**
+ * Campo com busca (combobox ARIA 1.2): a pessoa digita e a lista filtra por correspondência
+ * (sem acento e sem diferenciar maiúsculas), ou abre a lista e escolhe. Só aceita valores da lista.
+ */
+function Combobox({
   id,
   name,
   placeholder,
@@ -493,28 +534,116 @@ function Select({
   describedBy?: string;
   borderClass: string;
 }) {
+  const [text, setText] = useState(value);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const listId = `${id}-lista`;
+  const listRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => setText(value), [value]);
+
+  const q = norm(text);
+  const filtered = !q || text === value ? options : options.filter((o) => norm(o).includes(q) || o === OUTROS_TIPO);
+
+  const choose = (o: string) => {
+    onChange(o);
+    setText(o);
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    listRef.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: 'nearest' });
+  }, [active, open]);
+
   return (
     <div className="relative">
-      <select
+      <input
         id={id}
         name={name}
-        required
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
+        type="text"
+        role="combobox"
+        autoComplete="off"
+        aria-autocomplete="list"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-activedescendant={open && filtered[active] ? `${listId}-${active}` : undefined}
         aria-invalid={invalid}
         aria-describedby={describedBy}
-        className={cx(inputBase, borderClass, 'cursor-pointer appearance-none pr-11', !value && 'text-text-secondary')}
-      >
-        <option value="" disabled>
-          {placeholder}
-        </option>
-        {options.map((o) => (
-          <option key={o} value={o} className="text-text-primary">
-            {o}
-          </option>
-        ))}
-      </select>
-      <img src={chevron} alt="" width={20} height={20} className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2" />
+        required
+        placeholder={placeholder}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          setOpen(true);
+          setActive(0);
+          if (value) onChange('');
+        }}
+        onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
+        onBlur={() => {
+          // escolhe sozinho se o texto bate exatamente com uma opção (ou se sobrou uma só)
+          const exact = options.find((o) => norm(o) === q);
+          const only = filtered.filter((o) => o !== OUTROS_TIPO);
+          if (!value && exact) choose(exact);
+          else if (!value && q && only.length === 1 && only[0]) choose(only[0]);
+          window.setTimeout(() => setOpen(false), 120);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setOpen(true);
+            setActive((a) => Math.min(filtered.length - 1, a + 1));
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setActive((a) => Math.max(0, a - 1));
+          } else if (e.key === 'Enter' && open && filtered[active]) {
+            e.preventDefault();
+            choose(filtered[active]);
+          } else if (e.key === 'Escape') {
+            setOpen(false);
+          }
+        }}
+        className={cx(inputBase, borderClass, 'pr-11')}
+      />
+      <img
+        src={chevron}
+        alt=""
+        width={20}
+        height={20}
+        className={cx('pointer-events-none absolute right-4 top-[14px] size-5 transition-transform', open && 'rotate-180')}
+      />
+      {open && (
+        <ul
+          ref={listRef}
+          id={listId}
+          role="listbox"
+          aria-label="Tipos de estabelecimento"
+          className="absolute inset-x-0 top-[calc(100%+6px)] z-20 max-h-64 overflow-auto rounded-[20px] border-[1.5px] border-brand-black bg-surface-white p-1.5 shadow-solid-3"
+        >
+          {filtered.map((o, i) => (
+            <li
+              key={o}
+              id={`${listId}-${i}`}
+              data-i={i}
+              role="option"
+              aria-selected={o === value}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                choose(o);
+              }}
+              onMouseEnter={() => setActive(i)}
+              className={cx(
+                'cursor-pointer rounded-pill px-3 py-2 text-[16px] leading-[1.3]',
+                i === active ? 'bg-tag-bg text-pink-text' : 'text-text-primary',
+                o === OUTROS_TIPO && 'mt-1 border-t border-border-default font-semibold',
+              )}
+            >
+              {o === OUTROS_TIPO ? 'Outros (digitar)' : o}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

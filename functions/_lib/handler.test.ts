@@ -12,8 +12,8 @@ const valid = () => ({
   fields: {
     nome: 'Maria Exemplo',
     whatsapp: '(15) 99999-1234',
-    cidade: 'Cidade exemplo 1',
-    tipo: 'Bar',
+    cidade: 'Sorocaba',
+    tipo: 'Bar/lanchonete',
     estabelecimento: 'Bar Fictício',
     aceite: true,
   },
@@ -80,13 +80,26 @@ describe('POST /api/lead', () => {
   it('valida campos e devolve só os nomes inválidos', async () => {
     const b = valid();
     b.fields.whatsapp = '(00) 11111-1111';
-    b.fields.cidade = 'Cidade inventada';
+    b.fields.cidade = '<b>';
     b.fields.nome = '<script>alert(1)</script>';
     const res = await handleLead(req(b), env, { fetchImpl: okVerify });
     expect(res.status).toBe(422);
     const data = await body(res);
     expect(data.fields?.sort()).toEqual(['cidade', 'nome', 'whatsapp']);
     expect(JSON.stringify(data)).not.toContain('script');
+  });
+
+  it('tipo "Outros" exige o texto; outros tipos não aceitam texto extra', async () => {
+    const b = valid() as unknown as { fields: Record<string, unknown> };
+    b.fields.tipo = 'Outros';
+    let res = await handleLead(req(b), env, { fetchImpl: okVerify, adapter: adapter('created') });
+    expect((await body(res)).fields).toEqual(['tipoOutro']);
+    b.fields.tipoOutro = 'Bistrô';
+    res = await handleLead(req(b), env, { fetchImpl: okVerify, adapter: adapter('created') });
+    expect(res.status).toBe(200);
+    b.fields.tipo = 'Pub';
+    res = await handleLead(req(b), env, { fetchImpl: okVerify, adapter: adapter('created') });
+    expect((await body(res)).fields).toEqual(['tipoOutro']);
   });
 
   it('exige aceite da política', async () => {

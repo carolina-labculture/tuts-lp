@@ -1,11 +1,13 @@
 import logo from '../assets/img/logo-tuts-240.webp';
 import mail from '../assets/icons/icon-mail.svg';
 import whats from '../assets/icons/icon-whatsapp-footer.svg';
-import { EMAIL, LAB_CULTURE, LEGAL, LEGAL_LINKS, WHATSAPP_DISPLAY, WHATSAPP_URL } from '../content/site';
+import { EMAIL, LAB_CULTURE, LEGAL, LEGAL_LINKS, STORE_LINKS, WHATSAPP_DISPLAY, WHATSAPP_URL } from '../content/site';
 import { track } from '../lib/track';
 import { CookiePrefsLink } from './CookieBanner';
 import { SocialLinks } from './SocialLinks';
-import { MaybeLink } from './ui';
+import { IconMask, MaybeLink } from './ui';
+import appStore48w from '../assets/img/store-appstore-48.webp';
+import googlePlay72w from '../assets/img/store-googleplay-72.webp';
 
 export function Footer() {
   return (
@@ -16,12 +18,34 @@ export function Footer() {
             <img src={logo} alt="Tuts" width={240} height={91} loading="lazy" className="h-[29px] w-[76px] md:h-11 md:w-[114px]" />
             <p className="text-[15px] leading-[1.4] text-text-inverse-muted">Descubra, escolha, aproveite.</p>
           </div>
-          <SocialLinks className="gap-x-5 md:gap-x-8" />
+          <div className="flex flex-col gap-5 md:items-end">
+            <SocialLinks className="gap-x-5 md:gap-x-8" />
+            <div className="flex flex-wrap gap-3">
+              <MaybeLink
+                link={STORE_LINKS.appStore}
+                onClick={() => track({ event: 'app_store_click', section: 'rodape' })}
+                className="inline-flex h-11 items-center gap-2 rounded-pill border-[1.5px] border-white/25 pl-3 pr-4 text-[14px] font-semibold text-text-inverse transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+              >
+                <img src={appStore48w} alt="" width={22} height={22} className="size-[22px]" />
+                App Store
+              </MaybeLink>
+              <MaybeLink
+                link={STORE_LINKS.googlePlay}
+                onClick={() => track({ event: 'google_play_click', section: 'rodape' })}
+                className="inline-flex h-11 items-center gap-2 rounded-pill border-[1.5px] border-white/25 pl-3 pr-4 text-[14px] font-semibold text-text-inverse transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+              >
+                <span className="relative size-[22px] overflow-hidden">
+                  <img src={googlePlay72w} alt="" width={32} height={32} className="absolute left-[-31.91%] top-[-23.4%] size-[146.81%] max-w-none" />
+                </span>
+                Google Play
+              </MaybeLink>
+            </div>
+          </div>
         </div>
         <ul className="flex flex-col gap-4 md:flex-row md:gap-9">
           <li>
-            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 text-[15px] font-semibold hover:text-brand-yellow">
-              <img src={mail} alt="" width={24} height={24} className="size-6" />
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 text-[15px] font-semibold transition-colors hover:text-brand-yellow">
+              <IconMask src={mail} className="size-6" />
               {EMAIL}
             </a>
           </li>
@@ -31,9 +55,9 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track({ event: 'whatsapp_click', section: 'rodape' })}
-              className="inline-flex items-center gap-2 text-[15px] font-semibold hover:text-brand-yellow"
+              className="inline-flex items-center gap-2 text-[15px] font-semibold transition-colors hover:text-brand-yellow"
             >
-              <img src={whats} alt="" width={24} height={24} className="size-6" />
+              <IconMask src={whats} className="size-6" />
               <span>
                 <span className="sr-only">WhatsApp </span>
                 {WHATSAPP_DISPLAY}
@@ -61,7 +85,7 @@ export function Footer() {
             </li>
           </ul>
           <p>
-            Desenvolvido por <MaybeLink link={LAB_CULTURE} className="font-bold text-text-inverse" />
+            Desenvolvido por <MaybeLink link={LAB_CULTURE} className="font-bold text-text-inverse transition-colors hover:text-brand-yellow" />
           </p>
         </div>
       </div>

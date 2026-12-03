@@ -82,7 +82,7 @@ export async function handleLead(request: Request, env: Env, deps: { adapter?: T
   }
 
   const options = getFormOptions(mode === 'mock');
-  if (!options.cidades.length || !options.tipos.length) {
+  if (!options.tipos.length) {
     log(requestId, 'not_configured', { reason: 'form_options' });
     return reply('unavailable', requestId);
   }
@@ -137,6 +137,7 @@ export async function handleLead(request: Request, env: Env, deps: { adapter?: T
         whatsapp: fields.whatsapp,
         cidade: fields.cidade,
         tipo: fields.tipo,
+        tipoOutro: fields.tipoOutro || undefined,
         estabelecimento: fields.estabelecimento,
         utm: utm ?? undefined,
       },

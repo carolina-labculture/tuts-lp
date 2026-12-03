@@ -15,7 +15,7 @@ function Badge({ children, className }: { children: string; className: string })
 export function Hero() {
   return (
     <section id="topo" aria-labelledby="hero-title" className="on-dark relative overflow-hidden bg-brand-black pt-[76px] md:pt-[88px] lg:pt-0">
-      <div className="mx-auto flex max-w-page flex-col px-5 pt-5 md:px-12 md:pt-16 lg:flex-row lg:items-start lg:gap-10 lg:px-12 lg:pb-16 lg:pt-[160px] xl:px-24 xl:pb-20 xl:pt-[180px]">
+      <div className="mx-auto flex max-w-page flex-col px-5 pt-5 md:px-12 md:pt-16 lg:flex-row lg:items-start lg:gap-10 lg:px-12 lg:pb-16 lg:pt-[144px] xl:px-24 xl:pb-20 xl:pt-[164px]">
         {/* Conteúdo */}
         <div className="relative z-10 flex flex-col gap-6 lg:min-w-0 lg:flex-1 lg:gap-10 lg:pt-4">
           <div className="flex flex-col gap-6">
@@ -64,9 +64,9 @@ export function Hero() {
           <div className="absolute left-[75.7px] top-[-34.37px] w-[337.013px] float-slow">
             <Phone sizes="(max-width: 767px) 1px, 337px" />
           </div>
-          <Badge className="left-[363px] top-[188px] float-slow-2">Eventos e promoções</Badge>
-          <Badge className="left-[360.88px] top-[408.41px] float-slow-3">+50 filtros de busca</Badge>
-          <Badge className="left-[-19.16px] top-[514.72px] float-slow">Pedidos no seu Link</Badge>
+          <Badge className="left-[363px] top-[188px] badge-float badge-float-1">Eventos e promoções</Badge>
+          <Badge className="left-[360.88px] top-[408.41px] badge-float badge-float-2">+50 filtros de busca</Badge>
+          <Badge className="left-[-19.16px] top-[514.72px] badge-float badge-float-3">Pedidos no seu Link</Badge>
           <p className="sr-only">Parceria de verdade: acessível e sem comissão. Eventos e promoções, mais de 50 filtros de busca e pedidos no seu link.</p>
           </div>
         </div>

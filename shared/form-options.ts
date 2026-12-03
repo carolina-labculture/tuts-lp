@@ -1,21 +1,32 @@
 /**
- * Listas do formulário (cidade e tipo de estabelecimento).
+ * Opções do formulário.
  *
- * PENDENTE: os valores OFICIAIS precisam vir da Tuts / documentação da API, exatamente
- * como a API aceita. Enquanto estiverem vazios, o build de produção falha de propósito
- * (ver scripts/prerender.mjs) e a função /api/lead recusa envios reais.
+ * Tipos de estabelecimento: lista enviada pela Lab Culture (dez/2026), em ordem alfabética,
+ * com "Outros" no fim (abre um campo livre). Cidade passou a ser campo livre.
  *
- * As listas MOCK servem só para desenvolvimento e preview. Não usar em produção.
+ * PENDENTE: confirmar com a documentação da API da Tuts se ela aceita estes rótulos como estão
+ * (ou se precisa de um mapeamento para códigos) e como recebe o texto de "Outros".
  */
-export const CIDADES_OFICIAIS: readonly string[] = [];
-export const TIPOS_OFICIAIS: readonly string[] = [];
+export const OUTROS = 'Outros';
 
-export const CIDADES_MOCK: readonly string[] = ['Cidade exemplo 1', 'Cidade exemplo 2', 'Cidade exemplo 3'];
-// Rótulos retirados do próprio texto da LP (FAQ), apenas para simulação.
-export const TIPOS_MOCK: readonly string[] = ['Bar', 'Restaurante', 'Café', 'Pizzaria', 'Doceria', 'Hamburgueria'];
+const TIPOS_BASE = [
+  'Bar/lanchonete',
+  'Pub',
+  'Restaurante',
+  'Balada/casa noturna',
+  'Cafeteria',
+  'Hamburgueria',
+  'Pizzaria',
+  'Pastelaria',
+  'Doceria',
+  'Sorveteria/açaiteria',
+  'Padaria',
+  'Churrascaria/espetaria',
+  'Food truck',
+];
 
-export function getFormOptions(useMocks: boolean) {
-  return useMocks
-    ? { cidades: CIDADES_MOCK, tipos: TIPOS_MOCK }
-    : { cidades: CIDADES_OFICIAIS, tipos: TIPOS_OFICIAIS };
+export const TIPOS_OFICIAIS: readonly string[] = [...[...TIPOS_BASE].sort((a, b) => a.localeCompare(b, 'pt-BR')), OUTROS];
+
+export function getFormOptions(_useMocks?: boolean) {
+  return { tipos: TIPOS_OFICIAIS };
 }

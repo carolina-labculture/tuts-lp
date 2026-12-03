@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import cafe from '../assets/icons/tag-cafe.svg';
 import cerveja from '../assets/icons/tag-cerveja.svg';
 import fogo from '../assets/icons/tag-fogo.svg';
@@ -26,8 +26,36 @@ function Chip({ p }: { p: Partner }) {
 export function Marquee({ partners }: { partners: Partner[] }) {
   const [paused, setPaused] = useState(false);
   const rows = partnerRows(partners, 3);
+  const box = useRef<HTMLDivElement>(null);
+  const ramp = useRef(0);
+
+  // Com o mouse em cima, as faixas desaceleram suavemente até 20% da velocidade (sem parar);
+  // ao sair, voltam ao normal.
+  const easeTo = (target: number) => {
+    const tracks = box.current?.querySelectorAll<HTMLElement>('.marquee-track');
+    if (!tracks || typeof tracks[0]?.getAnimations !== 'function') return;
+    const anims = Array.from(tracks).flatMap((t) => t.getAnimations());
+    if (!anims.length) return;
+    cancelAnimationFrame(ramp.current);
+    const from = anims[0]?.playbackRate ?? 1;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / 600);
+      const e = 1 - Math.pow(1 - k, 3);
+      anims.forEach((a) => a.updatePlaybackRate(from + (target - from) * e));
+      if (k < 1) ramp.current = requestAnimationFrame(step);
+    };
+    ramp.current = requestAnimationFrame(step);
+  };
+
   return (
-    <div className="marquee flex flex-col gap-1" data-paused={paused}>
+    <div
+      ref={box}
+      className="marquee flex flex-col gap-1"
+      data-paused={paused}
+      onMouseEnter={() => easeTo(0.2)}
+      onMouseLeave={() => easeTo(1)}
+    >
       <div className="marquee-mask flex flex-col gap-[10px] overflow-hidden py-1">
         {rows.map((row, r) => (
           <div key={r} className="marquee-row overflow-hidden">
@@ -50,7 +78,7 @@ export function Marquee({ partners }: { partners: Partner[] }) {
           </div>
         ))}
       </div>
-      {/* Pausa discreta (exigida para movimento automático longo); o hover já pausa tudo. */}
+      {/* Pausa discreta (exigida para movimento automático longo); o hover só desacelera. */}
       <button
         type="button"
         onClick={() => setPaused((v) => !v)}

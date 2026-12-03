@@ -19,7 +19,6 @@ const A = REL ? 'assets/' : '/assets/';
 if (APP_ENV === 'production') {
   const problems = [];
   const opts = await readFile(path.join(root, 'shared/form-options.ts'), 'utf8');
-  if (/CIDADES_OFICIAIS: readonly string\[\] = \[\]/.test(opts)) problems.push('lista oficial de cidades vazia');
   if (/TIPOS_OFICIAIS: readonly string\[\] = \[\]/.test(opts)) problems.push('lista oficial de tipos vazia');
   if (USE_MOCKS) problems.push('VITE_USE_MOCKS=true em produção');
   if (!SITE_URL.startsWith('https://')) problems.push('VITE_SITE_URL (https) não definido');
@@ -34,7 +33,7 @@ if (APP_ENV === 'production') {
 const { render } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
 // Na prévia com BASE=./ o build SSR ainda gera /assets/ absoluto; torna relativo.
 const rendered = render();
-const appHtml = REL ? rendered.replace(/(["\s,(])\/assets\//g, '$1assets/') : rendered;
+const appHtml = REL ? rendered.replace(/(["\s,(;])\/assets\//g, '$1assets/') : rendered;
 let html = await readFile(path.join(dist, 'index.html'), 'utf8');
 
 const indexable = APP_ENV === 'production';

@@ -11,6 +11,8 @@ export type LeadInput = {
   whatsapp: string; // só dígitos, validado
   cidade: string;
   tipo: string;
+  /** Só quando tipo = "Outros". */
+  tipoOutro?: string;
   estabelecimento: string;
   utm?: Record<string, string | undefined>;
 };

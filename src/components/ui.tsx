@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import arrowRight from '../assets/icons/arrow-right.svg';
+import arrowRightWhite from '../assets/icons/arrow-right-white.svg';
 import pontoPink from '../assets/icons/ponto-pink.svg';
 import pontoYellow from '../assets/icons/ponto-yellow.svg';
 import { FORM_ANCHOR, type ExternalLink } from '../content/site';
@@ -8,7 +9,11 @@ import { track } from '../lib/track';
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ');
 export { cx };
 
-/** Botão pílula com gradiente (Button Pill V2). Todos os "Cadastrar" levam ao formulário. */
+/**
+ * Botão pílula com gradiente (Button Pill V2), com contorno preto, sombra sólida e brilho
+ * passando de tempos em tempos. Todos os "Cadastrar" levam ao formulário.
+ * `sm` é a versão compacta do header.
+ */
 export function ButtonPill({
   label,
   ctaId,
@@ -21,28 +26,29 @@ export function ButtonPill({
   ctaId: string;
   section: string;
   href?: string;
-  size?: 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
 }) {
+  const sm = size === 'sm';
   return (
     <a
       href={href}
       onClick={() => track({ event: 'cta_click', cta_id: ctaId, section })}
       className={cx(
-        'group inline-flex items-center justify-center gap-[10px] rounded-pill bg-pill-gradient font-bold text-text-primary',
-        'transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-solid-3 active:translate-y-0 active:shadow-none',
-        size === 'lg' ? 'h-12 px-8 text-[18px] lg:h-[52px] lg:text-[20px]' : 'h-12 px-8 text-[16px] lg:text-[18px]',
+        'btn-cta group relative isolate inline-flex items-center justify-center overflow-hidden rounded-pill border-2 border-brand-black bg-pill-gradient font-extrabold tracking-[-0.2px] text-text-primary',
+        sm ? 'h-11 gap-2 px-5 text-[15px] lg:text-[16px]' : 'h-14 gap-3 pl-7 pr-2 text-[17px] lg:h-[60px] lg:pl-8 lg:text-[19px]',
+        size === 'lg' && 'lg:h-16 lg:text-[20px]',
         className,
       )}
     >
       <span>{label}</span>
-      <img
-        src={arrowRight}
-        alt=""
-        width={20}
-        height={20}
-        className="size-5 transition-transform duration-200 group-hover:translate-x-1"
-      />
+      {sm ? (
+        <img src={arrowRight} alt="" width={20} height={20} className="size-5 transition-transform duration-200 group-hover:translate-x-1" />
+      ) : (
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-black transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-rotate-45 lg:size-11">
+          <img src={arrowRightWhite} alt="" width={20} height={20} className="size-5" />
+        </span>
+      )}
     </a>
   );
 }
@@ -114,5 +120,25 @@ export function MaybeLink({
     <a href={link.url} className={className} target="_blank" rel="noopener noreferrer" onClick={onClick}>
       {children ?? link.label}
     </a>
+  );
+}
+
+/** Ícone monocromático que herda a cor do texto (para mudar de cor no hover junto com o link). */
+export function IconMask({ src, className }: { src: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cx('inline-block shrink-0 bg-current', className)}
+      style={{
+        WebkitMaskImage: `url("${src}")`,
+        maskImage: `url("${src}")`,
+        WebkitMaskSize: 'contain',
+        maskSize: 'contain',
+        WebkitMaskRepeat: 'no-repeat',
+        maskRepeat: 'no-repeat',
+        WebkitMaskPosition: 'center',
+        maskPosition: 'center',
+      }}
+    />
   );
 }

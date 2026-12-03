@@ -44,7 +44,7 @@ function Visual({
   children: ReactNode;
 }) {
   return (
-    <div className="reveal benefit-visual relative w-full md:mx-auto md:h-[440px] md:w-[560px] md:shrink-0 lg:mx-0" aria-hidden="false">
+    <div className="reveal benefit-visual relative w-full md:mx-auto md:h-[440px] md:w-[560px] md:shrink-0 lg:mx-0 lg:[zoom:0.88]" aria-hidden="false">
       <img
         src={forma.src}
         alt=""
