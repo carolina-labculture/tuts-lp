@@ -2,10 +2,14 @@ import forma from '../assets/icons/hero-forma-organica.svg';
 import { Phone } from '../components/Phone';
 import { Adesivo, ButtonPill } from '../components/ui';
 
-function Badge({ children, className }: { children: string; className: string }) {
+function Badge({ children, className, small = false }: { children: string; className: string; small?: boolean }) {
   return (
     <span
-      className={`absolute whitespace-nowrap rounded-pill border-[2.405px] border-brand-black bg-surface-white px-3 py-[10px] text-[16.835px] font-semibold leading-[1.2] text-text-primary drop-shadow-[4.81px_4.81px_0_#000] ${className}`}
+      className={`absolute whitespace-nowrap rounded-pill border-brand-black bg-surface-white font-semibold leading-[1.2] text-text-primary ${
+        small
+          ? 'border-2 px-2.5 py-[7px] text-[13px] drop-shadow-[3px_3px_0_#000]'
+          : 'border-[2.405px] px-3 py-[10px] text-[16.835px] drop-shadow-[4.81px_4.81px_0_#000]'
+      } ${className}`}
     >
       {children}
     </span>
@@ -75,6 +79,11 @@ export function Hero() {
         <div className="hero-colagem relative mt-6 h-[364px] overflow-hidden md:hidden">
           <div className="absolute left-1/2 top-[2px] w-[309px] -translate-x-1/2">
             <Phone sizes="(min-width: 768px) 1px, 309px" />
+          </div>
+          {/* Mobile: duas badges, uma de cada lado do celular, para não cobrir a tela do app. */}
+          <div aria-hidden="true">
+            <Badge small className="right-[4px] top-[92px] badge-float badge-float-1">Eventos e promoções</Badge>
+            <Badge small className="left-0 top-[236px] badge-float badge-float-2">+50 filtros de busca</Badge>
           </div>
         </div>
       </div>
