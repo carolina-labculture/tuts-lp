@@ -24,20 +24,20 @@ export function Footer() {
               <MaybeLink
                 link={STORE_LINKS.appStore}
                 onClick={() => track({ event: 'app_store_click', section: 'rodape' })}
-                className="inline-flex h-11 items-center gap-2 rounded-pill border-[1.5px] border-white/25 pl-3 pr-4 text-[14px] font-semibold text-text-inverse transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+                className="inline-flex h-11 items-center gap-2 rounded-pill bg-surface-white pl-3 pr-4 text-[14px] font-semibold text-text-primary transition-colors hover:bg-brand-yellow"
               >
                 <img src={appStore48w} alt="" width={22} height={22} className="size-[22px]" />
-                App Store
+                Baixar na App Store
               </MaybeLink>
               <MaybeLink
                 link={STORE_LINKS.googlePlay}
                 onClick={() => track({ event: 'google_play_click', section: 'rodape' })}
-                className="inline-flex h-11 items-center gap-2 rounded-pill border-[1.5px] border-white/25 pl-3 pr-4 text-[14px] font-semibold text-text-inverse transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+                className="inline-flex h-11 items-center gap-2 rounded-pill bg-surface-white pl-3 pr-4 text-[14px] font-semibold text-text-primary transition-colors hover:bg-brand-yellow"
               >
                 <span className="relative size-[22px] overflow-hidden">
                   <img src={googlePlay72w} alt="" width={32} height={32} className="absolute left-[-31.91%] top-[-23.4%] size-[146.81%] max-w-none" />
                 </span>
-                Google Play
+                Baixar no Google Play
               </MaybeLink>
             </div>
           </div>
