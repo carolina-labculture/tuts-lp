@@ -226,7 +226,7 @@ export function Beneficios() {
                 </p>
               </div>
             </Visual>
-            <ButtonPill label="Cadastrar meu espaço" ctaId="beneficios_cadastrar" section="beneficios" className="w-full md:hidden" />
+            <ButtonPill label="Cadastrar meu espaço" ctaId="beneficios_cadastrar" section="beneficios" className="self-start md:hidden" />
           </Linha>
         </ol>
       </div>

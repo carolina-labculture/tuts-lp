@@ -34,7 +34,7 @@ export function Hero() {
             </p>
           </div>
           <div className="hero-in [--d:0.3s]">
-            <ButtonPill label="Cadastrar meu espaço" ctaId="hero_cadastrar" section="hero" className="w-full md:w-auto" />
+            <ButtonPill label="Cadastrar meu espaço" ctaId="hero_cadastrar" section="hero" />
           </div>
         </div>
 

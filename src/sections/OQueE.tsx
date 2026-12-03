@@ -277,8 +277,8 @@ export function OQueE() {
             </li>
           ))}
         </ul>
-        <div className="flex justify-center">
-          <ButtonPill label="Cadastrar meu espaço" ctaId="oque_cadastrar" section="o_que_e" className="w-full md:w-auto" />
+        <div className="flex md:justify-center">
+          <ButtonPill label="Cadastrar meu espaço" ctaId="oque_cadastrar" section="o_que_e" />
         </div>
       </div>
     </section>
