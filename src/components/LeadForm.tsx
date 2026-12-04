@@ -302,7 +302,7 @@ export function LeadForm({ title }: { title?: string } = {}) {
   return (
     <>
     {title && (
-      <h3 className="mb-[18px] text-[22px] font-bold leading-[1.25] tracking-[-0.5px] text-text-primary lg:text-[26px]">{title}</h3>
+      <h3 className="mb-[18px] text-[22px] font-bold leading-[1.25] tracking-[-0.5px] text-text-primary lg:text-[26px] baixa:text-[23px]">{title}</h3>
     )}
     <form
       ref={formRef}

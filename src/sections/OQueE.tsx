@@ -280,7 +280,7 @@ export function OQueE() {
               <span className="flex size-14 items-center justify-center rounded-full border-2 border-brand-black bg-brand-black text-brand-yellow">
                 <IconMask src={r.icon} className="size-[24px]" />
               </span>
-              <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">{r.title}</h3>
+              <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px] baixa:text-[23px]">{r.title}</h3>
               <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">{r.text}</p>
             </li>
           ))}

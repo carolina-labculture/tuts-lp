@@ -25,7 +25,7 @@ export function Hero() {
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-5">
               <Adesivo tone="dark" className="hero-in [--d:0s]">Tuts App Brasil</Adesivo>
-              <h1 id="hero-title" className="hero-in [--d:0.1s] text-[clamp(26px,8.2vw,32px)] min-[560px]:text-[38px] md:max-w-[600px] lg:max-w-none font-extrabold leading-[1.08] tracking-[-1px] text-text-inverse md:text-[44px] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
+              <h1 id="hero-title" className="hero-in [--d:0.1s] text-[clamp(26px,8.2vw,32px)] min-[560px]:text-[38px] md:max-w-[600px] lg:max-w-none font-extrabold leading-[1.08] tracking-[-1px] text-text-inverse md:text-[44px] md:tracking-[-1.25px] lg:text-[48px] baixa:text-[42px] lg:tracking-[-1.5px]">
                 Do ambiente ao cardápio, cada detalhe do seu espaço ganha{' '}
                 <span className="hero-destaque mt-[6px] inline-block whitespace-nowrap rounded-[10px] bg-surface-base pb-1 pl-2 pr-[10px] text-text-primary md:mt-5 lg:rounded-[14px] lg:pb-2 lg:pl-[14px] lg:pr-[18px] lg:pt-[2px]">
                   destaque no Tuts.

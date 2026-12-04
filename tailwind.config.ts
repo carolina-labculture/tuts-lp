@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
 
 // Tokens com os mesmos nomes das variáveis do Figma (arquivo "UI Design - Tuts").
 export default {
@@ -42,5 +43,10 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // baixa: notebooks (1200–1439px de largura, ou desktop com pouca altura): títulos um pouco menores.
+    plugin(({ addVariant }) => {
+      addVariant('baixa', '@media (min-width: 1200px) and (max-width: 1439px), (min-width: 1200px) and (max-height: 760px) { html & }');
+    }),
+  ],
 } satisfies Config;

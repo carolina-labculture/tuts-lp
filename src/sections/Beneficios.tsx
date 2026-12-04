@@ -74,7 +74,7 @@ function Texto({ n, title, text, cta }: { n: string; title: ReactNode; text: str
       <span className="rounded-pill bg-brand-black px-3 py-[5px] text-[19px] font-bold leading-[1.25] tracking-[-0.3px] text-brand-yellow md:px-[14px] md:py-[6px] md:text-[22px]">
         {n}
       </span>
-      <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] md:text-[40px] md:font-extrabold md:leading-[1.08] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
+      <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] md:text-[40px] md:font-extrabold md:leading-[1.08] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px] baixa:text-[42px]">
         {title}
       </h3>
       <p className="text-[17px] leading-[1.5] text-text-secondary lg:text-[20px]">{text}</p>

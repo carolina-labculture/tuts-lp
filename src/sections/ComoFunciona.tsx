@@ -100,7 +100,7 @@ export function ComoFunciona() {
                   {p.n}
                 </span>
                 <div className="passo-txt flex flex-col gap-1.5 pt-1.5 md:gap-[14px] md:pt-0">
-                  <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] text-text-inverse lg:text-[26px]">
+                  <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] text-text-inverse lg:text-[26px] baixa:text-[23px]">
                     <span className="sr-only">Passo {p.n}: </span>
                     {p.title}
                   </h3>
