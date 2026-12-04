@@ -87,19 +87,19 @@ export function ComoFunciona() {
                 {i < PASSOS.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="passo-seg absolute bottom-0 left-[25px] top-[52px] w-[2px] md:hidden"
+                    className="passo-seg absolute bottom-0 left-[21px] top-[44px] w-[2px] md:hidden"
                   />
                 )}
                 <span
                   className={cx(
-                    'passo-num relative flex size-[52px] shrink-0 items-center justify-center rounded-full text-[22px] font-bold leading-[1.25] tracking-[-0.5px] md:size-16 lg:size-[76px] lg:text-[26px]',
+                    'passo-num relative flex size-11 shrink-0 items-center justify-center rounded-full text-[18px] md:text-[22px] font-bold leading-[1.25] tracking-[-0.5px] md:size-16 lg:size-[76px] lg:text-[26px]',
                     i === 3 ? 'passo-final bg-brand-yellow text-text-primary' : 'bg-brand-pink text-text-inverse',
                   )}
                   aria-hidden="true"
                 >
                   {p.n}
                 </span>
-                <div className="passo-txt flex flex-col gap-1 pt-2 md:gap-[14px] md:pt-0">
+                <div className="passo-txt flex flex-col gap-1 pt-1.5 md:gap-[14px] md:pt-0">
                   <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] text-text-inverse lg:text-[26px]">
                     <span className="sr-only">Passo {p.n}: </span>
                     {p.title}
@@ -111,8 +111,8 @@ export function ComoFunciona() {
           </ol>
         </div>
 
-        <div className="reveal flex flex-col items-center gap-6 rounded-[24px] border border-border-dark bg-surface-dark-raised px-5 py-6 text-center md:p-6 lg:flex-row lg:gap-8 lg:rounded-pill lg:py-4 lg:pl-10 lg:pr-4 lg:text-left">
-          <p className="text-[17px] leading-[1.55] text-text-inverse">
+        <div className="reveal flex flex-col items-center gap-4 rounded-[20px] border border-border-dark bg-surface-dark-raised px-4 py-5 text-center md:gap-6 md:rounded-[24px] md:p-6 lg:flex-row lg:gap-8 lg:rounded-pill lg:py-4 lg:pl-10 lg:pr-4 lg:text-left">
+          <p className="text-[15px] leading-[1.5] text-text-inverse md:text-[17px] md:leading-[1.55]">
             E depois? Você edita o perfil quando quiser e conta com nosso time pelo WhatsApp.
           </p>
           <ButtonPill label="Cadastrar meu espaço" ctaId="como_cadastrar" section="como_funciona" arrow="roomy" className="shrink-0" />
