@@ -44,7 +44,7 @@
     background-image: linear-gradient(90deg, #ffff00 -19.195%, #e63aa6 100%);
   }
   .container-page {
-    @apply mx-auto w-full max-w-page px-5 md:px-12 lg:px-24;
+    @apply mx-auto w-full max-w-page px-5 max-md:max-w-[600px] md:px-12 md:max-lg:max-w-[920px] lg:px-24;
   }
   .section-y {
     @apply py-16 md:py-24 lg:py-[120px];

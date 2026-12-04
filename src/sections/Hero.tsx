@@ -77,13 +77,27 @@ export function Hero() {
 
         {/* Colagem — mobile: celular cortado */}
         <div className="hero-colagem relative mt-6 h-[364px] overflow-hidden md:hidden">
+          {/* Em telas intermediárias (520–767px) sobra espaço ao lado do celular: o selo aparece atrás dele. */}
+          <div className="absolute left-[calc(50%+126px)] top-[4px] hidden size-[122px] min-[560px]:block" aria-hidden="true">
+            <div className="relative flex size-full rotate-[9deg] items-center justify-center rounded-full border-[3px] border-brand-black bg-brand-yellow">
+              <span className="block w-[86px] rotate-[3deg] text-center text-[12.5px] font-bold leading-none text-text-primary">
+                Parceria
+                <br />
+                de verdade:
+                <br />
+                acessível
+                <br />e sem comissão
+              </span>
+            </div>
+          </div>
           <div className="absolute left-1/2 top-[2px] w-[309px] -translate-x-1/2">
             <Phone sizes="(min-width: 768px) 1px, 309px" />
           </div>
-          {/* Mobile: duas badges, uma de cada lado do celular, para não cobrir a tela do app. */}
+          {/* Mobile: duas badges fixas, uma de cada lado do celular, para não cobrir a tela do app.
+              Posicionadas a partir do centro (do celular), não das bordas, para não se afastarem em telas maiores. */}
           <div aria-hidden="true">
-            <Badge small className="right-[4px] top-[92px] badge-float badge-float-1">Eventos e promoções</Badge>
-            <Badge small className="left-0 top-[236px] badge-float badge-float-2">+50 filtros de busca</Badge>
+            <Badge small className="right-[max(4px,calc(50%-172px))] top-[92px]">Eventos e promoções</Badge>
+            <Badge small className="left-[max(0px,calc(50%-175px))] top-[236px]">+50 filtros de busca</Badge>
           </div>
         </div>
       </div>
