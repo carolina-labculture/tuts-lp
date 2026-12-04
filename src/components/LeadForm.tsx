@@ -79,7 +79,11 @@ function Field({
       {children}
       {error && (
         <p id={`${id}-erro`} className="flex items-start gap-1.5 text-[14px] font-semibold leading-[1.35] text-[#B3006B]">
-          <span aria-hidden="true">!</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-[1.5px] size-4 shrink-0" fill="none">
+            <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M8 4.4v4.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            <circle cx="8" cy="11.2" r="1" fill="currentColor" />
+          </svg>
           {error}
         </p>
       )}

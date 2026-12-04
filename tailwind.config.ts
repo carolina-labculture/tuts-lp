@@ -2,6 +2,8 @@ import type { Config } from 'tailwindcss';
 
 // Tokens com os mesmos nomes das variáveis do Figma (arquivo "UI Design - Tuts").
 export default {
+  // hover só em dispositivos com mouse: no toque o estado não "gruda" (ex.: pergunta do FAQ rosa).
+  future: { hoverOnlyWhenSupported: true },
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     screens: {

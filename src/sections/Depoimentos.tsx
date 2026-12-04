@@ -1,7 +1,46 @@
+import { useEffect, useRef } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 import { TESTIMONIALS } from '../content/testimonials';
 
+/** Mobile: o carrossel passa sozinho (um card a cada ~4,5 s) enquanto está na tela.
+ *  Para de vez quando a pessoa toca/arrasta, e não roda com redução de movimento. */
+function useAutoplay(ref: React.RefObject<HTMLUListElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let visivel = false;
+    let parado = false;
+    const io = new IntersectionObserver(([e]) => (visivel = !!e?.isIntersecting), { threshold: 0.6 });
+    io.observe(el);
+    const parar = () => (parado = true);
+    el.addEventListener('pointerdown', parar, { passive: true });
+    el.addEventListener('touchstart', parar, { passive: true });
+    el.addEventListener('wheel', parar, { passive: true });
+    el.addEventListener('focusin', parar);
+    const id = window.setInterval(() => {
+      if (parado || !visivel || !mq.matches || document.hidden) return;
+      const itens = [...el.children] as HTMLElement[];
+      if (itens.length < 2) return;
+      const passo = itens[1]!.offsetLeft - itens[0]!.offsetLeft;
+      const fim = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      el.scrollTo({ left: fim ? 0 : el.scrollLeft + passo, behavior: 'smooth' });
+    }, 4500);
+    return () => {
+      window.clearInterval(id);
+      io.disconnect();
+      el.removeEventListener('pointerdown', parar);
+      el.removeEventListener('touchstart', parar);
+      el.removeEventListener('wheel', parar);
+      el.removeEventListener('focusin', parar);
+    };
+  }, [ref]);
+}
+
 export function Depoimentos() {
+  const lista = useRef<HTMLUListElement>(null);
+  useAutoplay(lista);
   return (
     <section aria-labelledby="depo-title" className="section-y overflow-hidden bg-surface-muted">
       <div className="container-page flex flex-col gap-10 lg:gap-16">
@@ -13,6 +52,7 @@ export function Depoimentos() {
         </div>
         {/* Mobile: carrossel com scroll-snap (rolável por toque e teclado). md+: grade. */}
         <ul
+          ref={lista}
           className="carrossel-fade no-scrollbar mx-[calc(50%-50vw)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[max(20px,calc(50vw-280px))] px-[max(20px,calc(50vw-280px))] pb-3 max-md:-mt-3 max-md:pt-3 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-7"
           aria-label="Depoimentos"
           tabIndex={0}

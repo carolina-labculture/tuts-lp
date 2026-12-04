@@ -67,9 +67,9 @@ export function Header() {
       <a href="#conteudo" className="sr-only-focusable absolute left-4 top-2 z-50 rounded bg-brand-yellow px-3 py-2 font-semibold text-text-primary">
         Pular para o conteúdo
       </a>
-      <div className="mx-auto flex h-[76px] max-w-page items-center justify-between px-5 md:h-[88px] md:px-12 lg:h-[72px] lg:px-24">
+      <div className="mx-auto flex h-16 max-w-page items-center justify-between px-5 md:h-[88px] md:px-12 lg:h-[72px] lg:px-24">
         <a href="#topo" aria-label="Tuts, voltar ao início" className="shrink-0">
-          <img src={logo} alt="Tuts" width={240} height={91} className="h-[29px] w-[76px] md:h-9 md:w-[94.5px]" />
+          <img src={logo} alt="Tuts" width={240} height={91} className="h-[26px] w-[68.5px] md:h-9 md:w-[94.5px]" />
         </a>
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-6 lg:gap-9">
@@ -89,7 +89,7 @@ export function Header() {
         <button
           ref={openBtn}
           type="button"
-          className="flex size-12 items-center justify-center rounded-full border-[1.5px] border-border-dark bg-surface-dark-raised md:hidden"
+          className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-border-dark bg-surface-dark-raised md:hidden"
           aria-label="Abrir menu"
           aria-expanded={open}
           aria-controls="menu-mobile"
@@ -116,15 +116,15 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className={`absolute inset-y-0 right-0 flex w-[330px] max-w-[88vw] flex-col overflow-y-auto rounded-l-[28px] bg-brand-black px-6 pb-8 pt-[14px] shadow-[-12px_0_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out motion-reduce:transition-none ${open ? 'translate-x-0' : 'translate-x-full'}`}
+          className={`absolute inset-y-0 right-0 flex w-[330px] max-w-[88vw] flex-col overflow-y-auto rounded-l-[28px] bg-brand-black px-6 pb-8 pt-[10px] shadow-[-12px_0_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out motion-reduce:transition-none ${open ? 'translate-x-0' : 'translate-x-full'}`}
         >
           <div className="flex items-center justify-between">
-            <img src={logo} alt="Tuts" width={240} height={91} className="h-[29px] w-[76px]" />
+            <img src={logo} alt="Tuts" width={240} height={91} className="h-[26px] w-[68.5px]" />
             <button
               type="button"
               onClick={close}
               aria-label="Fechar menu"
-              className="flex size-12 items-center justify-center rounded-full border-[1.5px] border-border-dark bg-surface-dark-raised"
+              className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-border-dark bg-surface-dark-raised"
             >
               <img src={iconClose} alt="" width={24} height={24} />
             </button>
@@ -152,7 +152,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track({ event: 'whatsapp_click', section: 'menu' })}
-              className="inline-flex h-12 w-full items-center justify-center gap-[10px] rounded-pill border-[1.5px] border-text-inverse text-[16px] font-bold text-text-inverse"
+              className="inline-flex h-14 w-full items-center justify-center gap-[10px] rounded-pill border-[1.5px] border-text-inverse text-[16px] font-bold text-text-inverse"
             >
               <img src={iconWhats} alt="" width={20} height={20} className="size-5" />
               Falar no WhatsApp

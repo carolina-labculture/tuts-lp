@@ -128,16 +128,16 @@ function RoleCard() {
         c = 0;
         setSelected(new Set());
         setCount(0);
-        t = window.setTimeout(tick, 1100);
+        t = window.setTimeout(tick, 1600);
         return;
       }
       c += 1;
       setSelected(new Set(ALVOS.slice(0, c)));
       setPulse(ALVOS[c - 1] ?? null);
       setCount(c);
-      t = window.setTimeout(tick, c >= ALVOS.length ? 3200 : 950);
+      t = window.setTimeout(tick, c >= ALVOS.length ? 4200 : 1500);
     };
-    t = window.setTimeout(tick, 3200);
+    t = window.setTimeout(tick, 4200);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [full, reduced, userTouched]);
