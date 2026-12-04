@@ -32,7 +32,7 @@ export function Hero() {
                 </span>
               </h1>
             </div>
-            <p className="hero-in [--d:0.2s] text-[17px] leading-[1.55] text-text-inverse-muted md:max-w-[560px]">
+            <p className="hero-in [--d:0.2s] text-[15px] leading-[1.55] md:text-[17px] text-text-inverse-muted md:max-w-[560px]">
               Música ao vivo, happy hour... No Tuts, as pessoas escolhem o rolê pelo que querem viver. Coloque o seu
               estabelecimento no caminho delas, no momento exato da busca.
             </p>
