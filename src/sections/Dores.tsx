@@ -38,7 +38,7 @@ function Card({
         <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] lg:text-[26px]">{title}</h3>
         <p className="text-[15px] leading-[1.55] text-text-secondary lg:text-[17px]">{text}</p>
       </div>
-      <div className="relative mt-auto flex min-h-[200px] flex-col justify-center rounded-[20px] bg-surface-muted p-4 md:mt-0 md:w-[340px] md:shrink-0 lg:mt-auto lg:h-[245px] lg:w-auto lg:p-6">
+      <div className="relative mt-auto flex flex-col justify-center rounded-[20px] bg-surface-muted p-4 md:mt-0 md:w-[340px] md:shrink-0 lg:mt-auto lg:h-[245px] lg:w-auto lg:p-6">
         {illus}
       </div>
     </li>
@@ -75,7 +75,7 @@ export function Dores() {
             text="Música ao vivo, área externa, eventos, espaço kids: nas plataformas tradicionais, quase nunca dá para filtrar por isso."
             illus={
               <div className="flex flex-col gap-[10px]" aria-hidden="true">
-                <div className="mr-14 flex min-w-0 items-center gap-2 rounded-pill max-[479px]:mr-0 border border-border-default bg-surface-white px-[14px] py-[10px] lg:mr-16">
+                <div className="mr-14 flex min-w-0 items-center gap-2 rounded-pill max-[379px]:mr-0 border border-border-default bg-surface-white px-[14px] py-[10px] lg:mr-16">
                   <img src={iconSearch} alt="" width={16} height={16} className="size-4" />
                   <span className="min-w-0 truncate text-[14px] font-semibold leading-[1.2] text-text-secondary">Pesquisar restaurante</span>
                 </div>
@@ -89,7 +89,7 @@ export function Dores() {
                     </span>
                   ))}
                 </div>
-                <Seta src={seta3} w={152.534} h={76.267} rot={53.61} box="left-[calc(50%+116.59px)] top-[-58px] h-[168.038px] w-[151.889px] -translate-x-1/2 max-lg:left-[calc(100%-62px)] max-lg:top-[-88px] md:max-lg:top-[-60px]" className="max-[479px]:hidden" />
+                <Seta src={seta3} w={152.534} h={76.267} rot={53.61} box="left-[calc(50%+116.59px)] top-[-58px] h-[168.038px] w-[151.889px] -translate-x-1/2 max-lg:left-[calc(100%-62px)] max-lg:top-[-88px] md:max-lg:top-[-60px]" className="max-[379px]:hidden" />
               </div>
             }
           />

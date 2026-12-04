@@ -299,7 +299,7 @@
 }
 
 /* Carrossel de depoimentos no mobile: entrada só com fade (o deslocamento era cortado pela rolagem horizontal). */
-@media (max-width: 767px) {
+@media (max-width: 1199px) {
   .js .reveal-fade-mobile.reveal {
     transform: none;
   }
@@ -467,10 +467,12 @@
   70%, 100% { box-shadow: 0 0 0 22px rgba(255, 255, 0, 0); }
 }
 
-/* Carrosséis horizontais no mobile: as bordas somem em degradê, sem corte seco do card. */
-@media (max-width: 767px) {
+/* Carrosséis horizontais no mobile e tablet: as bordas somem em degradê, sem corte seco do card. */
+@media (max-width: 1199px) {
   .carrossel-fade {
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 44px), transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 44px), transparent 100%);
   }
+  /* Enquanto o carrossel passa sozinho, o snap fica desligado para o movimento ser contínuo. */
+  .carrossel-auto { scroll-snap-type: none !important; }
 }

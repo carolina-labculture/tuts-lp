@@ -2,38 +2,54 @@ import { useEffect, useRef } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 import { TESTIMONIALS } from '../content/testimonials';
 
-/** Mobile: o carrossel passa sozinho (um card a cada ~4,5 s) enquanto está na tela.
- *  Para de vez quando a pessoa toca/arrasta, e não roda com redução de movimento. */
+/** Mobile e tablet: o carrossel passa sozinho, bem devagar e sem parar (como a faixa de estabelecimentos),
+ *  enquanto está na tela. Pausa quando a pessoa toca, arrasta ou rola, e volta depois de alguns segundos.
+ *  A lista é renderizada duas vezes (a cópia fica escondida de leitores de tela) para o loop não ter emenda.
+ *  Não roda com redução de movimento. */
+const VELOCIDADE = 16; // px por segundo
+const RETOMA_APOS = 5000; // ms sem interação
 function useAutoplay(ref: React.RefObject<HTMLUListElement | null>) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const mq = window.matchMedia('(max-width: 767px)');
+    const mq = window.matchMedia('(max-width: 1199px)');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let visivel = false;
-    let parado = false;
-    const io = new IntersectionObserver(([e]) => (visivel = !!e?.isIntersecting), { threshold: 0.6 });
+    let pausaAte = 0;
+    let pos = el.scrollLeft;
+    let ultimo = 0;
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => (visivel = !!e?.isIntersecting), { threshold: 0.4 });
     io.observe(el);
-    const parar = () => (parado = true);
-    el.addEventListener('pointerdown', parar, { passive: true });
-    el.addEventListener('touchstart', parar, { passive: true });
-    el.addEventListener('wheel', parar, { passive: true });
-    el.addEventListener('focusin', parar);
-    const id = window.setInterval(() => {
-      if (parado || !visivel || !mq.matches || document.hidden) return;
-      const itens = [...el.children] as HTMLElement[];
-      if (itens.length < 2) return;
-      const passo = itens[1]!.offsetLeft - itens[0]!.offsetLeft;
-      const fim = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-      el.scrollTo({ left: fim ? 0 : el.scrollLeft + passo, behavior: 'smooth' });
-    }, 4500);
+    // O snap fica desligado enquanto o autoplay existe: religar no toque faria o card "pular" para o encaixe.
+    const pausar = () => {
+      pausaAte = performance.now() + RETOMA_APOS;
+    };
+    const eventos = ['pointerdown', 'touchstart', 'wheel', 'focusin'] as const;
+    eventos.forEach((ev) => el.addEventListener(ev, pausar, { passive: true }));
+    const frame = (t: number) => {
+      raf = requestAnimationFrame(frame);
+      const dt = ultimo ? Math.min(t - ultimo, 100) : 0;
+      ultimo = t;
+      if (!visivel || !mq.matches || document.hidden || t < pausaAte) {
+        pos = el.scrollLeft;
+        return;
+      }
+      const itens = el.children;
+      const n = itens.length / 2;
+      if (n < 2) return;
+      const periodo = (itens[n] as HTMLElement).offsetLeft - (itens[0] as HTMLElement).offsetLeft;
+      if (!el.classList.contains('carrossel-auto')) el.classList.add('carrossel-auto');
+      if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
+      pos += (VELOCIDADE * dt) / 1000;
+      if (pos >= periodo) pos -= periodo;
+      el.scrollLeft = pos;
+    };
+    raf = requestAnimationFrame(frame);
     return () => {
-      window.clearInterval(id);
+      cancelAnimationFrame(raf);
       io.disconnect();
-      el.removeEventListener('pointerdown', parar);
-      el.removeEventListener('touchstart', parar);
-      el.removeEventListener('wheel', parar);
-      el.removeEventListener('focusin', parar);
+      eventos.forEach((ev) => el.removeEventListener(ev, pausar));
     };
   }, [ref]);
 }
@@ -50,17 +66,21 @@ export function Depoimentos() {
             O que disseram as pessoas que testaram o app antes do lançamento.
           </p>
         </div>
-        {/* Mobile: carrossel com scroll-snap (rolável por toque e teclado). md+: grade. */}
+        {/* Mobile e tablet: carrossel com scroll-snap (rolável por toque e teclado) que passa sozinho. lg+: grade. */}
         <ul
           ref={lista}
-          className="carrossel-fade no-scrollbar mx-[calc(50%-50vw)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[max(20px,calc(50vw-280px))] px-[max(20px,calc(50vw-280px))] pb-3 max-md:-mt-3 max-md:pt-3 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-7"
+          className="carrossel-fade no-scrollbar mx-[calc(50%-50vw)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[max(20px,calc(50vw-280px))] px-[max(20px,calc(50vw-280px))] pb-3 max-lg:-mt-3 max-lg:pt-3 md:gap-6 md:scroll-px-[max(48px,calc(50vw-412px))] md:px-[max(48px,calc(50vw-412px))] lg:mx-0 lg:grid lg:snap-none lg:grid-cols-3 lg:gap-7 lg:overflow-visible lg:px-0 lg:pb-0"
           aria-label="Depoimentos"
           tabIndex={0}
         >
-          {TESTIMONIALS.map((t, i) => (
+          {[...TESTIMONIALS, ...TESTIMONIALS].map((t, k) => {
+            const i = k % TESTIMONIALS.length;
+            const copia = k >= TESTIMONIALS.length;
+            return (
             <li
-              key={i}
-              className="reveal reveal-fade-mobile depo w-[min(290px,calc(100vw-72px))] shrink-0 snap-start md:w-auto"
+              key={k}
+              aria-hidden={copia || undefined}
+              className={`reveal reveal-fade-mobile depo w-[min(290px,calc(100vw-72px))] shrink-0 snap-start md:w-[340px] lg:w-auto ${copia ? 'lg:hidden' : ''}`}
               style={{
                 ['--reveal-delay' as string]: `${(i % 3) * 140 + Math.floor(i / 3) * 90}ms`,
                 // cada card entra girando para um lado e flutua no seu próprio ritmo
@@ -79,7 +99,8 @@ export function Depoimentos() {
               </figure>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

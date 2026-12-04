@@ -19,20 +19,20 @@ function Badge({ children, className, small = false }: { children: string; class
 export function Hero() {
   return (
     <section id="topo" aria-labelledby="hero-title" className="on-dark relative overflow-hidden bg-brand-black pt-16 md:pt-[88px] lg:pt-0">
-      <div className="mx-auto flex max-w-page flex-col px-5 pt-5 md:px-12 md:pt-16 lg:flex-row lg:items-start lg:gap-10 lg:px-12 lg:pb-16 lg:pt-[144px] xl:px-24 xl:pb-20 xl:pt-[164px]">
+      <div className="mx-auto flex max-w-page flex-col px-5 pt-5 max-md:max-w-[600px] md:px-12 md:pt-16 lg:flex-row lg:items-start lg:gap-10 lg:px-12 lg:pb-16 lg:pt-[144px] xl:px-24 xl:pb-20 xl:pt-[164px]">
         {/* Conteúdo */}
         <div className="relative z-10 flex flex-col gap-6 lg:min-w-0 lg:flex-1 lg:gap-10 lg:pt-4">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-5">
               <Adesivo tone="dark" className="hero-in [--d:0s]">Tuts App Brasil</Adesivo>
-              <h1 id="hero-title" className="hero-in [--d:0.1s] text-[clamp(26px,8.2vw,32px)] md:max-w-[600px] lg:max-w-none font-extrabold leading-[1.08] tracking-[-1px] text-text-inverse md:text-[44px] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
+              <h1 id="hero-title" className="hero-in [--d:0.1s] text-[clamp(26px,8.2vw,32px)] min-[560px]:text-[38px] md:max-w-[600px] lg:max-w-none font-extrabold leading-[1.08] tracking-[-1px] text-text-inverse md:text-[44px] md:tracking-[-1.25px] lg:text-[48px] lg:tracking-[-1.5px]">
                 Do ambiente ao cardápio, cada detalhe do seu espaço ganha{' '}
                 <span className="hero-destaque mt-[6px] inline-block whitespace-nowrap rounded-[10px] bg-surface-base pb-1 pl-2 pr-[10px] text-text-primary md:mt-5 lg:rounded-[14px] lg:pb-2 lg:pl-[14px] lg:pr-[18px] lg:pt-[2px]">
                   destaque no Tuts.
                 </span>
               </h1>
             </div>
-            <p className="hero-in [--d:0.2s] text-[15px] leading-[1.55] md:text-[17px] text-text-inverse-muted md:max-w-[560px]">
+            <p className="hero-in [--d:0.2s] text-[15px] leading-[1.55] min-[560px]:text-[17px] text-text-inverse-muted md:max-w-[560px]">
               Música ao vivo, happy hour... No Tuts, as pessoas escolhem o rolê pelo que querem viver. Coloque o seu
               estabelecimento no caminho delas, no momento exato da busca.
             </p>

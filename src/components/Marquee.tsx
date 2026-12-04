@@ -62,7 +62,7 @@ export function Marquee({ partners }: { partners: Partner[] }) {
             <div
               className="marquee-track flex w-max"
               data-direction={r % 2 === 0 ? 'right' : 'left'}
-              style={{ ['--marquee-duration' as string]: `${row.length * 5 + r * 3}s` }}
+              style={{ ['--marquee-duration' as string]: `${row.length * 9 + r * 5}s` }}
             >
               <ul className="flex gap-[10px] pr-[10px]" aria-label={r === 0 ? 'Estabelecimentos no Tuts' : undefined}>
                 {row.map((p) => (
