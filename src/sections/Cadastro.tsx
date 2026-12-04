@@ -33,7 +33,7 @@ export function Cadastro() {
             <span aria-hidden="true">📍 </span>Começando por Sorocaba (SP)
           </p>
         </div>
-        <div className="reveal w-full rounded-[24px] border-2 border-brand-black bg-surface-white px-5 py-6 shadow-solid-8 md:mx-auto md:max-w-[560px] md:p-9 lg:mx-0 lg:w-[560px] lg:shrink-0 lg:rounded-card">
+        <div className="reveal w-full rounded-[24px] border-2 border-brand-black bg-surface-white px-4 py-5 shadow-solid-8 md:mx-auto md:max-w-[560px] md:p-9 lg:mx-0 lg:w-[560px] lg:shrink-0 lg:rounded-card">
           <LeadForm title="Se preferir, deixe seus dados e entramos em contato." />
         </div>
       </div>
