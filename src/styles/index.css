@@ -479,6 +479,20 @@
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 44px), transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 44px), transparent 100%);
   }
-  /* Enquanto o carrossel passa sozinho, o snap fica desligado para o movimento ser contínuo. */
-  .carrossel-auto { scroll-snap-type: none !important; }
+}
+
+/* Depoimentos no mobile e tablet: faixa contínua e lenta (mesma ideia do marquee de estabelecimentos).
+   Os cards não usam a entrada por scroll aqui (fora da tela na horizontal eles nunca "apareceriam"). */
+@media (max-width: 1199px) {
+  .depo-faixa { overflow: hidden; }
+  .js .depo.reveal { opacity: 1 !important; transform: none !important; }
+  .js .depo .depo-aspas { transform: none !important; }
+}
+@media (max-width: 1199px) and (prefers-reduced-motion: no-preference) {
+  .depo-track { animation: marquee var(--depo-dur, 130s) linear infinite; will-change: transform; }
+  .depo-track:active { animation-play-state: paused; }
+}
+@media (max-width: 1199px) and (prefers-reduced-motion: reduce) {
+  .depo-faixa { overflow-x: auto; }
+  .depo-track > [aria-hidden='true'] { display: none; }
 }
