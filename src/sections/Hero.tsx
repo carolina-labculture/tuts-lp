@@ -7,7 +7,7 @@ function Badge({ children, className, small = false }: { children: string; class
     <span
       className={`absolute whitespace-nowrap rounded-pill border-brand-black bg-surface-white font-semibold leading-[1.2] text-text-primary ${
         small
-          ? 'border-2 px-2.5 py-[7px] text-[13px] drop-shadow-[3px_3px_0_#000]'
+          ? 'border-2 px-2 py-[5px] text-[12px] drop-shadow-[2.5px_2.5px_0_#000]'
           : 'border-[2.405px] px-3 py-[10px] text-[16.835px] drop-shadow-[4.81px_4.81px_0_#000]'
       } ${className}`}
     >
@@ -76,7 +76,7 @@ export function Hero() {
         </div>
 
         {/* Colagem — mobile: celular cortado */}
-        <div className="hero-colagem relative mt-6 h-[364px] overflow-hidden md:hidden">
+        <div className="hero-colagem relative mt-10 h-[364px] overflow-hidden md:hidden max-[379px]:h-[330px]">
           {/* Em telas intermediárias (520–767px) sobra espaço ao lado do celular: o selo aparece atrás dele. */}
           <div className="absolute left-[calc(50%+126px)] top-[4px] hidden size-[122px] min-[560px]:block" aria-hidden="true">
             <div className="relative flex size-full rotate-[9deg] items-center justify-center rounded-full border-[3px] border-brand-black bg-brand-yellow">
@@ -90,14 +90,14 @@ export function Hero() {
               </span>
             </div>
           </div>
-          <div className="absolute left-1/2 top-[2px] w-[309px] -translate-x-1/2">
+          <div className="absolute left-1/2 top-[2px] w-[309px] -translate-x-1/2 max-[379px]:w-[276px]">
             <Phone sizes="(min-width: 768px) 1px, 309px" />
           </div>
           {/* Mobile: duas badges fixas, uma de cada lado do celular, para não cobrir a tela do app.
               Posicionadas a partir do centro (do celular), não das bordas, para não se afastarem em telas maiores. */}
           <div aria-hidden="true">
-            <Badge small className="right-[max(4px,calc(50%-172px))] top-[92px]">Eventos e promoções</Badge>
-            <Badge small className="left-[max(0px,calc(50%-175px))] top-[236px]">+50 filtros de busca</Badge>
+            <Badge small className="right-[max(10px,calc(50%-150px))] top-[96px] max-[379px]:top-[84px]">Eventos e promoções</Badge>
+            <Badge small className="left-[max(10px,calc(50%-150px))] top-[232px] max-[379px]:top-[206px]">+50 filtros de busca</Badge>
           </div>
         </div>
       </div>

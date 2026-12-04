@@ -30,7 +30,7 @@ function Card({
 }) {
   return (
     <li
-      className="reveal card-solid flex flex-col px-3 pb-3 pt-6 md:flex-row md:gap-2 md:pt-3 lg:flex-col lg:gap-0 lg:pt-7"
+      className="reveal card-solid flex min-w-0 flex-col px-3 pb-3 pt-6 md:flex-row md:gap-2 md:pt-3 lg:flex-col lg:gap-0 lg:pt-7"
       style={{ ['--reveal-delay' as string]: `${delay}ms` }}
     >
       <div className="flex flex-col gap-[10px] px-3 pb-6 md:flex-1 md:py-3 lg:min-h-[261px] lg:flex-none lg:pb-7 lg:pt-0">
@@ -75,9 +75,9 @@ export function Dores() {
             text="Música ao vivo, área externa, eventos, espaço kids: nas plataformas tradicionais, quase nunca dá para filtrar por isso."
             illus={
               <div className="flex flex-col gap-[10px]" aria-hidden="true">
-                <div className="mr-14 flex items-center gap-2 rounded-pill border border-border-default bg-surface-white px-[14px] py-[10px] lg:mr-16">
+                <div className="mr-14 flex min-w-0 items-center gap-2 rounded-pill border border-border-default bg-surface-white px-[14px] py-[10px] lg:mr-16">
                   <img src={iconSearch} alt="" width={16} height={16} className="size-4" />
-                  <span className="text-[14px] font-semibold leading-[1.2] text-text-secondary">Pesquisar restaurante</span>
+                  <span className="min-w-0 truncate text-[14px] font-semibold leading-[1.2] text-text-secondary">Pesquisar restaurante</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {FILTROS_PERDIDOS.map((f) => (

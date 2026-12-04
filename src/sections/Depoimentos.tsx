@@ -20,7 +20,7 @@ export function Depoimentos() {
           {TESTIMONIALS.map((t, i) => (
             <li
               key={i}
-              className="reveal reveal-fade-mobile depo w-[290px] shrink-0 snap-start md:w-auto"
+              className="reveal reveal-fade-mobile depo w-[min(290px,calc(100vw-72px))] shrink-0 snap-start md:w-auto"
               style={{
                 ['--reveal-delay' as string]: `${(i % 3) * 140 + Math.floor(i / 3) * 90}ms`,
                 // cada card entra girando para um lado e flutua no seu próprio ritmo

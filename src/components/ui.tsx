@@ -39,9 +39,9 @@ export function ButtonPill({
       onClick={() => track({ event: 'cta_click', cta_id: ctaId, section })}
       className={cx(
         'btn-cta group relative inline-flex items-center justify-center whitespace-nowrap rounded-pill bg-pill-gradient font-bold text-text-primary',
-        sm ? 'h-11 gap-2 px-5 text-[15px] lg:text-[16px]' : 'h-14 gap-3 pl-8 pr-[7px] text-[17px] lg:h-[62px] lg:pl-9 lg:pr-2 lg:text-[19px]',
+        sm ? 'h-11 gap-2 px-5 text-[15px] lg:text-[16px]' : 'h-14 gap-3 pl-8 pr-[7px] text-[17px] max-[379px]:h-[52px] max-[379px]:gap-2 max-[379px]:pl-6 max-[379px]:text-[15.5px] lg:h-[62px] lg:pl-9 lg:pr-2 lg:text-[19px]',
         !sm && arrow === 'never' && '!px-8',
-        !sm && arrow === 'roomy' && 'max-[379px]:pr-8',
+        !sm && arrow === 'roomy' && 'max-[379px]:pr-6',
         size === 'lg' && 'lg:text-[20px]',
         className,
       )}
