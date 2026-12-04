@@ -126,7 +126,7 @@ export function Dores() {
             title="…perder um pedaço de cada venda em comissão?"
             text="Você precisa de um parceiro que inspire e leve as pessoas a viverem experiências no seu local, sem te fazer perder margem e lucro."
             illus={
-              <div className="flex flex-col gap-[14px]" aria-hidden="true">
+              <div className="flex flex-col gap-[14px] max-lg:gap-6" aria-hidden="true">
                 <span className="text-[14px] font-semibold leading-[1.2]">Seus pedidos</span>
                 <span className="flex gap-1">
                   <span className="h-11 flex-1 rounded-[10px] bg-brand-black" />
@@ -136,7 +136,7 @@ export function Dores() {
                   <span className="text-text-secondary">o que fica com você</span>
                   <span className="text-brand-pink">comissão do app</span>
                 </span>
-                <Seta src={seta3} w={152.534} h={76.267} rot={53.61} box="left-[calc(50%+116.59px)] top-[-41.84px] h-[168.038px] w-[151.889px] -translate-x-1/2 max-lg:left-[calc(100%-62px)] max-lg:top-[-72px] md:max-lg:top-[-44px]" className="" />
+                <Seta src={seta3} w={152.534} h={76.267} rot={53.61} box="left-[calc(50%+116.59px)] top-[-41.84px] h-[168.038px] w-[151.889px] -translate-x-1/2 max-lg:left-[calc(100%-62px)] max-lg:top-[-94px] md:max-lg:top-[-64px]" className="max-md:scale-[0.6]" />
               </div>
             }
           />
