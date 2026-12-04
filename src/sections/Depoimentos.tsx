@@ -13,7 +13,7 @@ export function Depoimentos() {
         </div>
         {/* Mobile: carrossel com scroll-snap (rolável por toque e teclado). md+: grade. */}
         <ul
-          className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-3 max-md:-mt-3 max-md:pt-3 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-7"
+          className="carrossel-fade no-scrollbar mx-[calc(50%-50vw)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[max(20px,calc(50vw-280px))] px-[max(20px,calc(50vw-280px))] pb-3 max-md:-mt-3 max-md:pt-3 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-7"
           aria-label="Depoimentos"
           tabIndex={0}
         >
