@@ -55,7 +55,7 @@ export function CookieBanner() {
   };
 
   const btn =
-    'inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg px-4 text-[13px] font-semibold transition-colors duration-200';
+    'inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg px-4 text-[13px] max-md:min-w-0 max-md:flex-1 max-md:px-2 max-[359px]:text-[12.5px] font-semibold transition-colors duration-200';
   const outline = `${btn} border-[1.5px] border-brand-black bg-surface-white text-text-primary hover:bg-surface-muted`;
   const solid = `${btn} border-[1.5px] border-brand-black bg-brand-black text-text-inverse hover:bg-[#333]`;
 
@@ -99,7 +99,7 @@ export function CookieBanner() {
             </fieldset>
           )}
         </div>
-        <div className="flex shrink-0 flex-wrap gap-2">
+        <div className="flex shrink-0 gap-2 max-md:-mr-8">
           {custom ? (
             <button type="button" className={solid} onClick={() => save(analytics, ads)}>
               Salvar preferências
