@@ -74,7 +74,7 @@ export function ComoFunciona() {
             {PASSOS.map((p, i) => (
               <li
                 key={p.n}
-                className="passo relative flex gap-4 pb-8 last:pb-0 md:flex-col md:gap-[14px] md:pb-0 lg:absolute lg:w-[min(200px,16.67%)] lg:[left:var(--x)] lg:[top:var(--y)]"
+                className="passo relative flex gap-5 pb-8 last:pb-0 md:flex-col md:gap-[14px] md:pb-0 lg:absolute lg:w-[min(200px,16.67%)] lg:[left:var(--x)] lg:[top:var(--y)]"
                 style={{
                   ['--x' as string]: `${(p.left / 1200) * 100}%`,
                   ['--y' as string]: `${p.top}px`,
@@ -99,7 +99,7 @@ export function ComoFunciona() {
                 >
                   {p.n}
                 </span>
-                <div className="passo-txt flex flex-col gap-1 pt-1.5 md:gap-[14px] md:pt-0">
+                <div className="passo-txt flex flex-col gap-1.5 pt-1.5 md:gap-[14px] md:pt-0">
                   <h3 className="text-balance text-[22px] font-bold leading-[1.25] tracking-[-0.5px] text-text-inverse lg:text-[26px]">
                     <span className="sr-only">Passo {p.n}: </span>
                     {p.title}
