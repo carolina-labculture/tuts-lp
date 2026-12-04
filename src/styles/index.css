@@ -369,6 +369,12 @@
   .badge-float-1 { animation-duration: 5.6s; animation-delay: -1.2s; }
   .badge-float-2 { animation-duration: 6.4s; animation-delay: -3.1s; animation-direction: reverse; }
   .badge-float-3 { animation-duration: 5s; animation-delay: -2.2s; }
+  /* Mobile: flutuação curtinha, só para as badges não parecerem coladas no celular. */
+  .badge-float-sm { animation-name: badge-float-sm; }
+}
+@keyframes badge-float-sm {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 @keyframes badge-float {
   0%, 100% { transform: translateY(0); }

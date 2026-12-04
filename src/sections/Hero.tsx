@@ -96,8 +96,8 @@ export function Hero() {
           {/* Mobile: duas badges fixas, uma de cada lado do celular, para não cobrir a tela do app.
               Posicionadas a partir do centro (do celular), não das bordas, para não se afastarem em telas maiores. */}
           <div aria-hidden="true">
-            <Badge small className="right-[max(10px,calc(50%-230px))] top-[96px] max-[379px]:top-[84px] min-[560px]:top-[136px]">Eventos e promoções</Badge>
-            <Badge small className="left-[max(10px,calc(50%-230px))] top-[232px] max-[379px]:top-[206px]">+50 filtros de busca</Badge>
+            <Badge small className="right-[max(10px,calc(50%-230px))] top-[58px] max-[379px]:top-[52px] min-[560px]:top-[136px] badge-float badge-float-sm badge-float-1">Eventos e promoções</Badge>
+            <Badge small className="left-[max(10px,calc(50%-230px))] top-[282px] max-[379px]:top-[250px] badge-float badge-float-sm badge-float-2">+50 filtros de busca</Badge>
           </div>
         </div>
       </div>
