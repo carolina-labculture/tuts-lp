@@ -12,13 +12,13 @@ import googlePlay72w from '../assets/img/store-googleplay-72.webp';
 export function Footer() {
   return (
     <footer className="on-dark bg-brand-black text-text-inverse">
-      <div className="container-page flex flex-col gap-6 pb-28 pt-12 md:py-12 lg:gap-8 lg:py-16">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+      <div className="container-page flex flex-col gap-10 pb-28 pt-14 md:gap-6 md:pt-12 lg:gap-8 lg:pt-16">
+        <div className="flex flex-col gap-9 md:flex-row md:items-start md:justify-between md:gap-4">
           <div className="flex flex-col gap-3 lg:gap-4">
             <img src={logo} alt="Tuts" width={240} height={91} loading="lazy" className="h-[29px] w-[76px] md:h-11 md:w-[114px]" />
             <p className="text-[15px] leading-[1.4] text-text-inverse-muted">Descubra, escolha, aproveite.</p>
           </div>
-          <div className="flex w-full flex-col gap-5 md:w-fit md:items-stretch">
+          <div className="flex w-full flex-col gap-7 md:w-fit md:items-stretch md:gap-5">
             <SocialLinks className="justify-between gap-x-3 md:gap-x-6" />
             <div className="grid grid-cols-2 gap-3 md:flex">
               <MaybeLink
@@ -42,7 +42,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <ul className="flex flex-col gap-4 md:flex-row md:gap-9">
+        <ul className="flex flex-col gap-5 md:flex-row md:gap-9">
           <li>
             <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 text-[15px] font-semibold transition-colors hover:text-brand-yellow">
               <IconMask src={mail} className="size-6" />
@@ -66,14 +66,14 @@ export function Footer() {
           </li>
         </ul>
         <hr className="border-border-dark" />
-        <div className="grid gap-3 text-[15px] leading-[1.45] text-text-inverse-muted md:grid-cols-[1fr_auto] md:gap-x-8">
+        <div className="grid gap-6 text-[15px] leading-[1.45] text-text-inverse-muted md:grid-cols-[1fr_auto] md:gap-3 md:gap-x-8">
           <p>
             {LEGAL.razaoSocial}
             <span className="hidden md:inline"> · </span>
             <br className="md:hidden" />
             CNPJ {LEGAL.cnpj}
           </p>
-          <ul className="flex flex-col gap-3 font-semibold text-text-inverse md:flex-row md:gap-5 md:font-medium">
+          <ul className="flex flex-col gap-4 font-semibold text-text-inverse md:flex-row md:gap-5 md:font-medium">
             <li>
               <MaybeLink link={LEGAL_LINKS.privacidade} className="hover:text-brand-yellow" />
             </li>
