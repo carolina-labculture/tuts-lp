@@ -55,12 +55,18 @@ function RoleCard() {
       const end = vh * 0.05;
       const p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
       const count = Math.min(ALVOS.length, Math.floor(p * (ALVOS.length + 0.999)));
-      if (count === last) return;
+      if (count === last) {
+        if (r.top >= 0 && r.bottom <= vh) setFull(true);
+        return;
+      }
       if (count > last && last >= 0) setPulse(ALVOS[count - 1] ?? null);
       last = count;
       setSelected(new Set(ALVOS.slice(0, count)));
       setCount(count);
-      setFull(count === ALVOS.length);
+      // O loop começa quando a rolagem marca tudo OU quando o card já está inteiro na tela
+      // (no desktop ele cabe na tela antes de o topo chegar perto do alto, e a rolagem não completava).
+      const inteiro = r.top >= 0 && r.bottom <= vh;
+      if (count === ALVOS.length || inteiro) setFull(true);
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
