@@ -481,18 +481,16 @@
   }
 }
 
-/* Depoimentos no mobile e tablet: faixa contínua e lenta (mesma ideia do marquee de estabelecimentos).
+/* Depoimentos no mobile e tablet: faixa infinita, lenta e arrastável (ver Depoimentos.tsx).
    Os cards não usam a entrada por scroll aqui (fora da tela na horizontal eles nunca "apareceriam"). */
 @media (max-width: 1199px) {
   .depo-faixa { overflow: hidden; }
   .js .depo.reveal { opacity: 1 !important; transform: none !important; }
   .js .depo .depo-aspas { transform: none !important; }
 }
-@media (max-width: 1199px) and (prefers-reduced-motion: no-preference) {
-  .depo-track { animation: marquee var(--depo-dur, 130s) linear infinite; will-change: transform; }
-  .depo-track:active { animation-play-state: paused; }
-}
-@media (max-width: 1199px) and (prefers-reduced-motion: reduce) {
-  .depo-faixa { overflow-x: auto; }
-  .depo-track > [aria-hidden='true'] { display: none; }
+@media (max-width: 1199px) {
+  /* Arraste horizontal fica com a faixa; a rolagem vertical da página continua normal. */
+  .depo-faixa { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .depo-faixa:active { cursor: grabbing; }
+  .depo-track { will-change: transform; }
 }
