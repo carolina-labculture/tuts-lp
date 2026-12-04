@@ -19,7 +19,7 @@ function Badge({ children, className, small = false }: { children: string; class
 export function Hero() {
   return (
     <section id="topo" aria-labelledby="hero-title" className="on-dark relative overflow-hidden bg-brand-black pt-16 md:pt-[88px] lg:pt-0">
-      <div className="mx-auto flex max-w-page flex-col px-5 pt-5 max-md:max-w-[600px] md:px-12 md:pt-16 lg:flex-row lg:items-start lg:gap-10 lg:px-12 lg:pb-16 lg:pt-[144px] xl:px-24 xl:pb-20 xl:pt-[164px]">
+      <div className="mx-auto flex max-w-page flex-col px-5 pt-5 max-md:max-w-[600px] md:px-12 md:max-lg:max-w-[920px] md:pt-16 lg:flex-row lg:items-start lg:gap-10 lg:px-12 lg:pb-16 lg:pt-[144px] xl:px-24 xl:pb-20 xl:pt-[164px]">
         {/* Conteúdo */}
         <div className="relative z-10 flex flex-col gap-6 lg:min-w-0 lg:flex-1 lg:gap-10 lg:pt-4">
           <div className="flex flex-col gap-6">
