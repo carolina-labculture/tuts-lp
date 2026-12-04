@@ -78,9 +78,11 @@ function RoleCard() {
 
   // Leva o cursor até o chip da vez: ao marcar, ele fica no chip clicado e depois segue para o próximo.
   const prevCount = useRef<number | null>(null);
+  const palco = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (count === null || userTouched || reduced) return;
-    const card = ref.current;
+    // Mede em relação à moldura (fora do card com overflow), para o cursor nunca ser cortado nas bordas.
+    const card = palco.current;
     const posOf = (chipIdx: number | undefined) => {
       const b = chipIdx === undefined ? null : chipRefs.current[chipIdx];
       if (!card || !b) return null;
@@ -161,7 +163,7 @@ function RoleCard() {
         loading="lazy"
         className="role-forma pointer-events-none absolute -right-4 -top-9 size-[150px] max-w-none md:-right-6 md:-top-10 md:size-[220px] lg:-right-8 lg:-top-10 lg:size-[210px]"
       />
-      <div className="role-float relative">
+      <div ref={palco} className="role-float relative">
         <div ref={ref} className="role-tela relative overflow-clip rounded-[24px] border-2 border-brand-black bg-surface-white shadow-solid-6 lg:rounded-[28px]">
           <div className="flex items-center justify-between bg-brand-black px-4 py-2.5 md:px-6" aria-hidden="true">
             <img src={logoTuts} alt="" width={240} height={91} className="h-[18px] w-auto" />
@@ -202,6 +204,8 @@ function RoleCard() {
         })}
         <li className="text-[12px] font-semibold leading-[1.2] text-brand-pink md:text-[14px] lg:text-[14.5px]">+ 44 filtros</li>
       </ul>
+          </div>
+        </div>
       {!reduced && !userTouched && (
         <span
           aria-hidden="true"
@@ -222,8 +226,6 @@ function RoleCard() {
           </span>
         </span>
       )}
-          </div>
-        </div>
       </div>
     </div>
   );
