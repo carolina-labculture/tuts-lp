@@ -55,38 +55,68 @@ function useFaixaInfinita(faixaRef: React.RefObject<HTMLDivElement | null>, tril
     };
     raf = requestAnimationFrame(frame);
 
-    const down = (e: PointerEvent) => {
-      if (!mq.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    // Arraste: no toque usamos touch events (os mais confiáveis no Safari do iPhone), com
+    // preventDefault só quando o gesto é horizontal; no mouse, pointer events.
+    const inicia = (cx: number, cy: number) => {
+      if (!mq.matches) return false;
       arrastando = true;
       decidido = false;
       horizontal = false;
-      inicioX = e.clientX;
-      inicioY = e.clientY;
+      inicioX = cx;
+      inicioY = cy;
       baseX = x;
-      idPonteiro = e.pointerId;
+      return true;
     };
-    const move = (e: PointerEvent) => {
-      if (!arrastando || e.pointerId !== idPonteiro) return;
-      const dx = e.clientX - inicioX;
-      const dy = e.clientY - inicioY;
+    /** Devolve true quando o gesto é horizontal e a faixa deve seguir o dedo. */
+    const segue = (cx: number, cy: number) => {
+      if (!arrastando) return false;
+      const dx = cx - inicioX;
+      const dy = cy - inicioY;
       if (!decidido) {
-        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return false;
         decidido = true;
         horizontal = Math.abs(dx) > Math.abs(dy);
         if (!horizontal) {
           arrastando = false;
-          return;
+          return false;
         }
-        faixa.setPointerCapture?.(e.pointerId);
       }
-      if (!horizontal) return;
+      if (!horizontal) return false;
       x = baseX + dx;
       aplica();
+      return true;
     };
-    const up = (e: PointerEvent) => {
-      if (e.pointerId !== idPonteiro) return;
+    const solta = () => {
+      if (!arrastando && !decidido) return;
       arrastando = false;
       pausaAte = performance.now() + RETOMA_APOS;
+    };
+
+    const tStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (e.touches.length === 1 && t) inicia(t.clientX, t.clientY);
+    };
+    const tMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t && segue(t.clientX, t.clientY) && e.cancelable) e.preventDefault();
+    };
+    const tEnd = () => solta();
+
+    const pDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (inicia(e.clientX, e.clientY)) {
+        idPonteiro = e.pointerId;
+        faixa.setPointerCapture?.(e.pointerId);
+      }
+    };
+    const pMove = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.pointerId === idPonteiro) segue(e.clientX, e.clientY);
+    };
+    const pUp = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.pointerId === idPonteiro) {
+        idPonteiro = -1;
+        solta();
+      }
     };
     const tecla = (e: KeyboardEvent) => {
       if (!mq.matches || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
@@ -97,18 +127,26 @@ function useFaixaInfinita(faixaRef: React.RefObject<HTMLDivElement | null>, tril
       aplica();
       pausaAte = performance.now() + RETOMA_APOS * 2;
     };
-    faixa.addEventListener('pointerdown', down);
-    faixa.addEventListener('pointermove', move);
-    faixa.addEventListener('pointerup', up);
-    faixa.addEventListener('pointercancel', up);
+    faixa.addEventListener('touchstart', tStart, { passive: true });
+    faixa.addEventListener('touchmove', tMove, { passive: false });
+    faixa.addEventListener('touchend', tEnd);
+    faixa.addEventListener('touchcancel', tEnd);
+    faixa.addEventListener('pointerdown', pDown);
+    faixa.addEventListener('pointermove', pMove);
+    faixa.addEventListener('pointerup', pUp);
+    faixa.addEventListener('pointercancel', pUp);
     faixa.addEventListener('keydown', tecla);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      faixa.removeEventListener('pointerdown', down);
-      faixa.removeEventListener('pointermove', move);
-      faixa.removeEventListener('pointerup', up);
-      faixa.removeEventListener('pointercancel', up);
+      faixa.removeEventListener('touchstart', tStart);
+      faixa.removeEventListener('touchmove', tMove);
+      faixa.removeEventListener('touchend', tEnd);
+      faixa.removeEventListener('touchcancel', tEnd);
+      faixa.removeEventListener('pointerdown', pDown);
+      faixa.removeEventListener('pointermove', pMove);
+      faixa.removeEventListener('pointerup', pUp);
+      faixa.removeEventListener('pointercancel', pUp);
       faixa.removeEventListener('keydown', tecla);
       trilho.style.transform = '';
     };
