@@ -75,21 +75,21 @@ export function Dores() {
             text="Música ao vivo, área externa, eventos, espaço kids: nas plataformas tradicionais, quase nunca dá para filtrar por isso."
             illus={
               <div className="flex flex-col gap-[10px]" aria-hidden="true">
-                <div className="mr-14 flex min-w-0 items-center gap-2 rounded-pill border border-border-default bg-surface-white px-[14px] py-[10px] lg:mr-16">
+                <div className="mr-14 flex min-w-0 items-center gap-2 rounded-pill max-[479px]:mr-0 border border-border-default bg-surface-white px-[14px] py-[10px] lg:mr-16">
                   <img src={iconSearch} alt="" width={16} height={16} className="size-4" />
                   <span className="min-w-0 truncate text-[14px] font-semibold leading-[1.2] text-text-secondary">Pesquisar restaurante</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 max-[479px]:gap-1.5">
                   {FILTROS_PERDIDOS.map((f) => (
                     <span
                       key={f}
-                      className="rounded-pill border-[1.5px] border-dashed border-border-default px-3 py-[7px] text-[14px] font-semibold leading-none text-text-secondary line-through opacity-80 lg:text-[16px]"
+                      className="whitespace-nowrap rounded-pill border-[1.5px] border-dashed border-border-default px-3 py-[7px] text-[14px] font-semibold leading-none text-text-secondary line-through opacity-80 max-[479px]:px-2.5 max-[479px]:py-[6px] max-[479px]:text-[12.5px] lg:text-[16px]"
                     >
                       {f}
                     </span>
                   ))}
                 </div>
-                <Seta src={seta3} w={152.534} h={76.267} rot={53.61} box="left-[calc(50%+116.59px)] top-[-58px] h-[168.038px] w-[151.889px] -translate-x-1/2 max-lg:left-[calc(100%-62px)] max-lg:top-[-88px] md:max-lg:top-[-60px]" className="" />
+                <Seta src={seta3} w={152.534} h={76.267} rot={53.61} box="left-[calc(50%+116.59px)] top-[-58px] h-[168.038px] w-[151.889px] -translate-x-1/2 max-lg:left-[calc(100%-62px)] max-lg:top-[-88px] md:max-lg:top-[-60px]" className="max-[479px]:hidden" />
               </div>
             }
           />
